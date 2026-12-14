@@ -13,8 +13,8 @@ description: "How to check the status of your QRL 2.0 node"
 It can take several minutes, occasionally longer, for blocks to start arriving on the first run.
 :::
 
-::: tip Compare with the public endpoint
-To see how far behind your node is, run the block height command below against the [public RPC endpoint](/release-candidate/connect#public-rpc-endpoint), `https://rc1-rpc.qrl.dev:8545`, and compare the two numbers.
+::: tip Compare with the block explorer
+To see how far behind your node is, compare the block height from the command below with the latest block on [explorer.qrl.dev](https://explorer.qrl.dev/).
 :::
 
 ::: info Private network (Kurtosis)

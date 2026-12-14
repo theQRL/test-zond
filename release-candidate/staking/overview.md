@@ -12,7 +12,7 @@ description: "How staking works on QRL 2.0 RC1 and what you need before you star
 QRL 2.0 is a proof-of-stake network. Validators lock up QRL as a deposit, run validator software alongside a full node, and earn rewards for proposing and attesting to blocks. Validators that go offline lose rewards, and validators that sign conflicting messages can be slashed.
 
 ::: warning Private networks
-The published Docker images for [private networks](/release-candidate/install/private-network) aren't updated for RC1 yet (see [RC1 status](/release-candidate/get-started#rc1-status)), and `deposit submit` can't send deposits through them. Until they are, stake on RC1 with a node built from `main`, as described in the Install and Running guides. With images built from `main`, the full staking flow also works on a private network.
+The published Docker images for [private networks](/release-candidate/install/private-network) aren't updated for RC1 yet (see [RC1 Quick Resources](/release-candidate/get-started#rc1-quick-resources)), and `deposit submit` can't send deposits through them. Until they are, stake on RC1 with a node built from `main`, as described in the Install and Running guides. With images built from `main`, the full staking flow also works on a private network.
 :::
 
 ## What you need

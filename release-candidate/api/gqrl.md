@@ -12,9 +12,9 @@ description: "API reference for the gqrl execution layer JSON-RPC"
 {{ $frontmatter.description}}
 
 ::: info Choosing a node
-"Try it out" sends requests to the URL in the `server_url` field under **Server variables** below. The default is the RC1 [public RPC endpoint](/release-candidate/connect#public-rpc-endpoint), `https://rc1-rpc.qrl.dev:8545`. All methods are JSON-RPC 2.0 POST requests to the same endpoint.
+"Try it out" sends requests to the URL in the `server_url` field under **Server variables** below. The default is your own node, `http://localhost:8545`. All methods are JSON-RPC 2.0 POST requests to the same endpoint.
 
-To query your own node instead, enter `http://localhost:8545`. Your node must be started with CORS enabled for browser requests to work:
+Your node must be started with CORS enabled for browser requests to work:
 
 ```bash
 --http.corsdomain "*"

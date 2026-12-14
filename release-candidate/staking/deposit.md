@@ -16,7 +16,7 @@ The `deposit submit` command reads the `deposit_data-*.json` file from your vali
 - Your `gqrl` node is running with HTTP-RPC enabled (`--http`) and is fully synced. See [Checking Status](/release-candidate/usage/checking-status).
 - You have generated keys and a deposit data file. See [Validator Keys](/release-candidate/staking/validator-keys).
 - The funding account holds **40,000 QRL per validator** plus enough for transaction fees (see [Test QRL for stakers](/release-candidate/usage/getting-zond#test-qrl-for-stakers)).
-- Your `gqrl` node and `deposit` tool come from the same version. A `deposit` tool built from `main` (0.4.0-rc.1, 64-byte hashes) can't send deposits through `gqrl` 0.3.x, which includes the published Docker images used by the [private network](/release-candidate/install/private-network). Each deposit then fails with `hex string has length 64, want 128 for common.Hash512`. See [RC1 status](/release-candidate/get-started#rc1-status) for when updated images are available.
+- Your `gqrl` node and `deposit` tool come from the same version. A `deposit` tool built from `main` (0.4.0-rc.1, 64-byte hashes) can't send deposits through `gqrl` 0.3.x, which includes the published Docker images used by the [private network](/release-candidate/install/private-network). Each deposit then fails with `hex string has length 64, want 128 for common.Hash512`. See [RC1 Quick Resources](/release-candidate/get-started#rc1-quick-resources) for when updated images are available.
 
 ::: danger Deposits cannot be reversed
 Deposited QRL is locked until the validator exits. Double-check the withdrawal address in your deposit data before sending, and run `submit` **only once** per deposit data file. Running it again sends the deposits again.

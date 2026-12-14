@@ -29,12 +29,12 @@ Found something broken while testing QRL 2.0 RC1? Report it on the GitHub issue 
 | `@theqrl/hypc` (the JavaScript compiler package) | [hypc-js issues](https://github.com/theQRL/hypc-js/issues) |
 | The [dApp example](/release-candidate/usage/dapp-example) (QRL Testnet Workbench) | [dapp-example issues](https://github.com/theQRL/dapp-example/issues) |
 | The [contract example](/release-candidate/usage/contract-example) | [qrl-contract-example issues](https://github.com/theQRL/qrl-contract-example/issues) |
-| The [faucet](https://testnet-faucet.zond.com/) or the [public RPC endpoint](/release-candidate/connect#public-rpc-endpoint) | The #testnet channel on [Discord](https://theqrl.org/discord) (these services have no public issue tracker) |
+| The [faucet](https://testnet-faucet.zond.com/) or the QRL Web3 Wallet's built-in RPC endpoint | The #testnet channel on [Discord](https://theqrl.org/discord) (these services have no public issue tracker) |
 | This documentation: wrong, unclear or missing steps | [test-zond issues](https://github.com/theQRL/test-zond/issues) |
 
 If you can't tell which component is at fault, or aren't sure it's a bug, ask in [GitHub Discussions](https://github.com/orgs/theQRL/discussions) or the #testnet channel on [Discord](https://theqrl.org/discord). You can also open the issue where you think it belongs; it can be moved if it's in the wrong place.
 
-[Getting Started](/release-candidate/get-started#rc1-status) lists the RC1 components that aren't available yet or are known to be out of date.
+[Getting Started](/release-candidate/get-started#rc1-quick-resources) lists the RC1 components that aren't available yet or are known to be out of date.
 
 ## What to include
 

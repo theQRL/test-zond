@@ -10,7 +10,7 @@ description: "How transaction fees are calculated on QRL 2.0 RC1, what common op
 {{ $frontmatter.description}}
 
 ::: warning Not final
-The gas costs on this page are those of `gqrl` v0.4.0-rc.1, which the public RC1 network runs. They are release-candidate values and may change before mainnet. The current RC1 values were checked against the [public RPC endpoint](/release-candidate/connect#public-rpc-endpoint) on 12 December 2026.
+The gas costs on this page are those of `gqrl` v0.4.0-rc.1, which the public RC1 network runs. They are release-candidate values and may change before mainnet. The current RC1 values were checked against the public RC1 network on 12 December 2026.
 :::
 
 ## Units
@@ -48,20 +48,20 @@ The [QRL Web3 Wallet](/release-candidate/usage/web3-wallet)'s **Low**, **Market*
 | Suggested priority fee | 1 Shor (`qrl_maxPriorityFeePerGas`) |
 | Block gas limit | 20,000,000 (fixed by the protocol) |
 
-To check the current values yourself, ask for the suggested gas price (base fee plus suggested priority fee):
+To check the current values yourself, ask your node for the suggested gas price (base fee plus suggested priority fee):
 
 ::: code-group
 
 ```bash [Linux / Mac]
 curl -X POST -H "Content-Type: application/json" \
   --data '{"jsonrpc":"2.0","method":"qrl_gasPrice","params":[],"id":1}' \
-  https://rc1-rpc.qrl.dev:8545
+  http://127.0.0.1:8545
 ```
 
 ```cmd [Windows]
 curl -X POST -H "Content-Type: application/json" ^
   --data "{\"jsonrpc\":\"2.0\",\"method\":\"qrl_gasPrice\",\"params\":[],\"id\":1}" ^
-  https://rc1-rpc.qrl.dev:8545
+  http://127.0.0.1:8545
 ```
 
 :::

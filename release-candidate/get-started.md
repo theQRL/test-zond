@@ -20,25 +20,24 @@ description: "General information on QRL 2.0 Release Candidate 1 (RC1)"
 
 You can run a node on the public RC1 network (see Install and Running for [Linux](/release-candidate/running/linux), [Mac](/release-candidate/running/mac) or [Windows](/release-candidate/running/windows)), or launch a fully contained [private network](/release-candidate/install/private-network) for local development, providing a hands-on experience with post-quantum secure blockchain technology.
 
-### RC1 status
+### RC1 Quick Resources
 
-This table shows the status of each RC1 component. Guides that depend on a component that isn't available yet say so and link here.
+Where to find the tools and services for RC1. Caveats are noted only where they'll affect you.
 
-| Component | Status | Notes |
-| --- | --- | --- |
-| `gqrl` and `qrysm` | Available | Built from the `main` branches, see the [Install](/release-candidate/install) guides |
-| RC1 network files (`genesis.json`, `genesis.ssz`, `config.yaml`) | Not yet published | The Running guides download them from [go-qrl-metadata](https://github.com/theQRL/go-qrl-metadata). Until they're published, the downloads fail with a 404 error |
-| Public bootnodes | Available | Listed in the Running guides |
-| Public RPC endpoint | Available | `https://rc1-rpc.qrl.dev:8545`, see [Connect](/release-candidate/connect#public-rpc-endpoint) |
-| Docker images for [private networks](/release-candidate/install/private-network) | Not yet updated for RC1 | The published images run `gqrl` 0.3.3, which the RC1 `deposit` tool and `@theqrl/web3` 6.x can't use. `start_local_testnet.sh` also needs a workaround, see the private network page |
-| [QRL Web3 Wallet](/release-candidate/usage/web3-wallet) | Available (v1.0.1) | RC1 is built in and used by default. Upgrading from v1.0.0? See [Upgrade from an earlier version](/release-candidate/usage/web3-wallet#upgrade-from-an-earlier-version) |
-| [Faucet](https://testnet-faucet.zond.com/) | Available | 100 QRL per request, see [Acquiring Test QRL](/release-candidate/usage/getting-zond) |
-| Block explorer | Available | [explorer.qrl.dev](https://explorer.qrl.dev/): blocks, transactions, addresses, tokens, validators, deposits and withdrawals on the RC1 Testnet |
-| Block indexer | Early release (build from source) | [qblocks](https://github.com/theQRL/qblocks), a QRL 2.0 fork of TrueBlocks. Its `qrlb` command reads blocks, transactions and traces, and builds a local index of where addresses appear. Indexing needs your own archive node with the `debug` RPC methods, which the public RPC endpoint doesn't serve. Tested by its developers on a private network only |
-| Desktop wallet ([Zond Gateway](https://github.com/theQRL/zond-gateway)) | Available (v0.1.0) | Formerly Zond Wallet. An address book and signing gateway for Linux, Mac and Windows that stores no keys and works with Latch for offline signing. Uses the RC1 Testnet by default. Not yet covered by these docs |
-| Offline signing ([Latch](https://github.com/theQRL/latch)) | Prerelease, for review | Signs transactions on a phone kept offline, exchanging them with an online wallet by QR code or file. Has a **QRL v2.0 RC1 Testnet** preset. Use disposable keys for testing |
-| [Contract example](/release-candidate/usage/contract-example) | Available | [qrl-contract-example](https://github.com/theQRL/qrl-contract-example), updated for RC1. Tested on public RC1 and a private network |
-| [dApp example](/release-candidate/usage/dapp-example) | Available | The new [dapp-example](https://github.com/theQRL/dapp-example) (QRL Testnet Workbench) |
+| Resource | Where to find it |
+| --- | --- |
+| Node software (`gqrl`, `qrysm`) | [Install guides](/release-candidate/install), built from `main` |
+| Network files (`genesis.json`, `genesis.ssz`, `config.yaml`) | [go-qrl-metadata](https://github.com/theQRL/go-qrl-metadata). **Not yet published:** downloads fail with a 404 until they are |
+| Public bootnodes | Running guides for [Linux](/release-candidate/running/linux), [Mac](/release-candidate/running/mac) and [Windows](/release-candidate/running/windows) |
+| Faucet | [testnet-faucet.zond.com](https://testnet-faucet.zond.com/), see [Acquiring Test QRL](/release-candidate/usage/getting-zond) |
+| Block explorer | [explorer.qrl.dev](https://explorer.qrl.dev/) |
+| Browser wallet | [QRL Web3 Wallet](/release-candidate/usage/web3-wallet) |
+| Desktop wallet | [Zond Gateway](https://github.com/theQRL/zond-gateway) (Linux, Mac and Windows) |
+| Offline signing | [Latch](https://github.com/theQRL/latch). Prerelease: use disposable keys |
+| Block indexer | [qblocks](https://github.com/theQRL/qblocks). Early release, build from source; needs your own archive node |
+| Private network | [Private network guide](/release-candidate/install/private-network). **The published Docker images aren't updated for RC1 yet** (they run `gqrl` 0.3.3) |
+| Contract example | [qrl-contract-example](https://github.com/theQRL/qrl-contract-example), see the [guide](/release-candidate/usage/contract-example) |
+| dApp example | [dapp-example](https://github.com/theQRL/dapp-example), see the [guide](/release-candidate/usage/dapp-example) |
 
 ### Signature schemes
 

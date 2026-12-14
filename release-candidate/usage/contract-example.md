@@ -19,7 +19,7 @@ The example uses `@theqrl/web3` 6.x and `@theqrl/hypc` 0.4.x, and needs Node.js 
 
 Before you start:
 
-- In `config.json`, set `provider` to your own node (`http://localhost:8545`, see [Install](/release-candidate/install)) or the [public RPC endpoint](/release-candidate/connect#public-rpc-endpoint), `https://rc1-rpc.qrl.dev:8545`.
+- In `config.json`, set `provider` to your own node, `http://localhost:8545` (see [Install](/release-candidate/install)).
 - `hexseed` is the ML-DSA-87 hex seed of the account that deploys the contract: `0x` followed by 102 hex characters. If you made the account in the QRL Web3 Wallet, it's the **Hex Seed** in the `Secret Mnemonic Phrases.json` file the wallet offered when you [created the account](/release-candidate/usage/web3-wallet#create-an-account). `config.json` keeps the seed in plain text, so use an account made for testing.
 - The account needs test QRL for gas (see [Acquiring Test QRL](/release-candidate/usage/getting-zond)). Deploying used 835,617 gas, about 0.002 QRL, and the transfer about 0.0001 QRL. See [Gas and Fees](/release-candidate/usage/gas-and-fees) for how fees are calculated.
 
@@ -48,7 +48,7 @@ contract HelloWorld {
 The compiler is available as JavaScript bindings via [`@theqrl/hypc`](https://github.com/theQRL/hypc-js) (`npm install @theqrl/hypc`, Node.js 22.12+), and contracts can be deployed and called with the QRL [`web3.js`](https://github.com/theQRL/web3.js) library (`@theqrl/web3`, not yet audited).
 
 ::: warning Matching versions
-`@theqrl/web3` 6.x (the current `latest` on npm) expects the 64-byte block and transaction hashes of `gqrl` 0.4.0-rc.1, built from `main`. It can't be used with a [private network](/release-candidate/install/private-network) started from the published Docker images, which run `gqrl` 0.3.3 (see [RC1 status](/release-candidate/get-started#rc1-status)): calls fail with `expected a valid result.parentHash (bytes64)`. Older `@theqrl/web3` releases use the legacy `web3.zond` API and don't accept ML-DSA-87 seeds. Compiling with `@theqrl/hypc` works either way.
+`@theqrl/web3` 6.x (the current `latest` on npm) expects the 64-byte block and transaction hashes of `gqrl` 0.4.0-rc.1, built from `main`. It can't be used with a [private network](/release-candidate/install/private-network) started from the published Docker images, which run `gqrl` 0.3.3 (see [RC1 Quick Resources](/release-candidate/get-started#rc1-quick-resources)): calls fail with `expected a valid result.parentHash (bytes64)`. Older `@theqrl/web3` releases use the legacy `web3.zond` API and don't accept ML-DSA-87 seeds. Compiling with `@theqrl/hypc` works either way.
 
 The example's own scripts aren't affected by the next issue, because they build each transaction themselves. It matters when you write your own: in `@theqrl/web3` 6.0.1, sending a contract method call without a `value` fails with `cannot unmarshal hex string "0x" into Go struct field TransactionArgs.value`. Pass `value: 0` explicitly, for example `contract.methods.transfer(to, amount).send({ from, value: 0 })`.
 :::

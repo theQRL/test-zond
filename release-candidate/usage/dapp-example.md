@@ -33,10 +33,10 @@ cd dapp-example
 cp .env.example .env.local
 ```
 
-Edit `.env.local` to point the app at the RC1 [public RPC endpoint](/release-candidate/connect#public-rpc-endpoint):
+Edit `.env.local` to point the app at your own RC1 node (it needs CORS enabled, see [Using your own node or a private network](#using-your-own-node-or-a-private-network)):
 
 ```ini
-VITE_QRL_RPC_URL=https://rc1-rpc.qrl.dev:8545
+VITE_QRL_RPC_URL=http://127.0.0.1:8545
 VITE_QRL_CHAIN_ID=32382
 VITE_QRL_EXPLORER_URL=
 ```
@@ -80,7 +80,7 @@ The token's source is in [`contracts/WorkbenchToken.hyp`](https://github.com/the
 
 ## Using your own node or a private network
 
-The app reads from the RPC endpoint directly in the browser, so the endpoint must accept requests from the app's page (CORS). The public RPC endpoint does. To use your own node instead, add this flag to the `gqrl` command from the Running guide for [Linux](/release-candidate/running/linux), [Mac](/release-candidate/running/mac) or [Windows](/release-candidate/running/windows), and set `VITE_QRL_RPC_URL=http://127.0.0.1:8545`:
+The app reads from the RPC endpoint directly in the browser, so the endpoint must accept requests from the app's page (CORS). To allow this on your own node, add this flag to the `gqrl` command from the Running guide for [Linux](/release-candidate/running/linux), [Mac](/release-candidate/running/mac) or [Windows](/release-candidate/running/windows), and set `VITE_QRL_RPC_URL=http://127.0.0.1:8545`:
 
 ```bash
 --http.corsdomain=http://localhost:5173

@@ -137,7 +137,7 @@ kurtosis files download local-testnet el_cl_genesis_data ./network-config
 ```
 
 ::: info Staking on a private network
-The [staking guides](/release-candidate/staking/overview) need `gqrl` 0.4.0-rc.1, which the published images don't have yet (see [RC1 status](/release-candidate/get-started#rc1-status)). With `gqrl` and `qrysm` images built from `main`, the full flow works against a private network: generate keys with `--chain-name=dev`, submit the deposit to the `el-1-gqrl-qrysm` RPC port, and run the validator client with the downloaded `config.yaml`, `--beacon-rpc-provider` set to the `cl-1-qrysm-gqrl` `rpc` port and `--beacon-rest-api-provider` set to its `http` port.
+The [staking guides](/release-candidate/staking/overview) need `gqrl` 0.4.0-rc.1, which the published images don't have yet (see [RC1 Quick Resources](/release-candidate/get-started#rc1-quick-resources)). With `gqrl` and `qrysm` images built from `main`, the full flow works against a private network: generate keys with `--chain-name=dev`, submit the deposit to the `el-1-gqrl-qrysm` RPC port, and run the validator client with the downloaded `config.yaml`, `--beacon-rpc-provider` set to the `cl-1-qrysm-gqrl` `rpc` port and `--beacon-rest-api-provider` set to its `http` port.
 :::
 
 :::info

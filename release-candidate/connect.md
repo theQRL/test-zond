@@ -15,25 +15,6 @@ description: "Connect to the QRL 2.0 RC1 network, and connect tools to your node
 
 Your node finds its peers through the bootnodes in the Running guide for [Linux](/release-candidate/running/linux), [Mac](/release-candidate/running/mac) or [Windows](/release-candidate/running/windows), and connects out to them without any changes to your firewall or router. To also accept incoming connections from other nodes, open the peer-to-peer ports listed under **Network ports** in those guides (`30303` for `gqrl`, `13000` and `12000` for `beacon-chain`).
 
-## Public RPC endpoint
-
-To use RC1 without running a node, point your tools at the public `gqrl` JSON-RPC endpoint:
-
-- **RPC URL:** `https://rc1-rpc.qrl.dev:8545`
-- **Chain ID:** `32382`
-
-```bash
-curl -X POST -H "Content-Type: application/json" \
-  --data '{"jsonrpc":"2.0","method":"qrl_blockNumber","params":[],"id":1}' \
-  https://rc1-rpc.qrl.dev:8545
-```
-
-It serves the `qrl`, `net`, `web3` and `rpc` methods. It holds no accounts, so transactions must be signed before they're sent (the [QRL Web3 Wallet](/release-candidate/usage/web3-wallet) and `@theqrl/web3` do this for you).
-
-::: info Web pages
-The endpoint accepts requests from web pages on any site (it sends CORS headers), so dApps and browser-based tools such as the [gqrl API](/release-candidate/api/gqrl) page can call it directly.
-:::
-
 ## Connecting tools to your node
 
 With the commands in the Running guides, your node serves these endpoints on `127.0.0.1` only:

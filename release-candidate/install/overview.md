@@ -26,4 +26,4 @@ The install guides also build `validator` and `qrysmctl` from `qrysm`. You only 
 
 To experiment without joining RC1, you can instead start a self-contained [private network](/release-candidate/install/private-network) with Docker and Kurtosis.
 
-See [RC1 status](/release-candidate/get-started#rc1-status) for which parts of RC1 are available yet.
+See [RC1 Quick Resources](/release-candidate/get-started#rc1-quick-resources) for which parts of RC1 are available yet.
