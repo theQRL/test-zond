@@ -1,6 +1,8 @@
 ---
 layout: doc
 outline: deep
+aside: false
+pageClass: api-reference
 title: "gqrl API"
 description: "API reference for the gqrl execution layer JSON-RPC"
 ---
@@ -9,8 +11,8 @@ description: "API reference for the gqrl execution layer JSON-RPC"
 
 {{ $frontmatter.description}}
 
-::: info Connecting to your node
-Enter your node's URL in the server dropdown below to use "Try it out". The default is `http://localhost:8545`. All methods are JSON-RPC 2.0 POST requests to the same endpoint.
+::: info Choosing a node
+"Try it out" sends requests to the URL in the `server_url` field under **Server variables** below. The default is your own node, `http://localhost:8545`. All methods are JSON-RPC 2.0 POST requests to the same endpoint.
 
 Your node must be started with CORS enabled for browser requests to work:
 
@@ -25,4 +27,4 @@ Add this flag to your gqrl startup command. Only use `"*"` on private or local n
 import SwaggerUI from '../../.vitepress/theme/SwaggerUI.vue'
 </script>
 
-<SwaggerUI specUrl="/api/gqrl-doc.json" />
+<SwaggerUI specUrl="/api/gqrl-doc.json" json-rpc />

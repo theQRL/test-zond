@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "QRL Beacon Node API",
-    "description": "REST API for the QRL Beacon Node. Enables querying and participating in the QRL beacon chain.\nSet your node's URL in the server dropdown above, then use \"Try it out\" to send requests.\nAll JSON responses return data under a `data` key. Some endpoints support SSZ format via the `Accept: application/octet-stream` header.\n",
+    "description": "REST API for the QRL Beacon Node. Enables querying and participating in the QRL beacon chain.\nSet your node's URL in the server_url field under Server variables, then use \"Try it out\" to send requests.\nAll JSON responses return data under a `data` key. Some endpoints support SSZ format via the `Accept: application/octet-stream` header.\n",
     "version": "v1.0.0"
   },
   "servers": [

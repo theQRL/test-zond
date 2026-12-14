@@ -7,17 +7,17 @@ description: ""
 
 # {{ $frontmatter.title}}
 
-::: warning Kurtosis Package Update Pending
-These instructions are pending upstream releases of the `qrl-package` and `qrledger/qrysm` Docker images. The current published images have compatibility issues with the genesis config fields and beacon-chain flags. This page will be updated once new images are available.
+::: warning Image versions
+The published images run `gqrl` 0.3.3, while binaries built from `main` (as in the [Install](/release-candidate/install/linux) guide) are 0.4.0-rc.1, which changed block and transaction hashes from 32 to 64 bytes. Tools built against `main` (the `deposit submit` command, `@theqrl/web3` 6.x) cannot talk to a network started from these images. Querying the network with `curl`, the `kurtosis` commands below and the network's own validators all work. See also the [known issue with the start script](/release-candidate/install/private-network#building-and-running).
 :::
 
-The QRL 2.0 testnet can be setup in a local private network allowing developers looking to develop a dApp, roll-ups, L2's, bridges, multi-chain relay etc. full control of the testing environment and all of the ancillary services related.
+QRL 2.0 RC1 can be set up as a local private network allowing developers looking to develop a dApp, roll-ups, L2's, bridges, multi-chain relay etc. full control of the testing environment and all of the ancillary services related.
 
-This guide and accompanying [Private Network installation docs](/testnet/install/private-network) will help you setup fully functional test environment, consisting of execution layer `gqrl` nodes, consensus `Qrysm` clients and validators, all using Kurtosis in a stand alone private network tailored to your needs.  
+This guide and accompanying [Private Network installation docs](/release-candidate/install/private-network) will help you setup fully functional test environment, consisting of execution layer `gqrl` nodes, consensus `Qrysm` clients and validators, all using Kurtosis in a stand alone private network tailored to your needs.  
 
 ## Prerequisites 
 
-The following assumes that you have followed the guide to run a [Private QRL Network](/testnet/install/private-network) and have a functional Kurtosis and docker install. 
+The following assumes that you have followed the guide to run a [Private QRL Network](/release-candidate/install/private-network) and have a functional Kurtosis and docker install. 
 
 :::info Run On Kubernetes
 The Kurtosis QRL 2.0 package will also work the same way over on Kubernetes. More information can be found in the [QRL qrl-package GitHub docs](https://github.com/theQRL/qrl-package?tab=readme-ov-file#run-on-kubernetes)
@@ -25,29 +25,28 @@ The Kurtosis QRL 2.0 package will also work the same way over on Kubernetes. Mor
 
 ## QRL qrl-package Info
 
-Built from the great work over at [kurtosis.com](https://kurtosis.com) the QRL `qrl-package` will spin up a private QRL 2.0 testnet using Docker or Kubernetes with multi-client support, Flashbot's mev-boost infrastructure for PBS-related testing/validation, and other useful network tools (*transaction spammer, monitoring tools, etc.*). Kurtosis packages are entirely reproducible and composable, so this will work the same way over Docker or Kubernetes, in the cloud or locally on your machine.
+Built from the great work over at [kurtosis.com](https://kurtosis.com) the QRL `qrl-package` will spin up a private QRL 2.0 network using Docker or Kubernetes with multi-client support, Flashbot's mev-boost infrastructure for PBS-related testing/validation, and other useful network tools (*transaction spammer, monitoring tools, etc.*). Kurtosis packages are entirely reproducible and composable, so this will work the same way over Docker or Kubernetes, in the cloud or locally on your machine.
 
 This gives the ability to control the development environment without external complications. Designed to be used for testing, validation and development of QRL 2.0 clients and software, and is not intended for production use.
 
 ### Defaults and Initial Settings
 
-Running the `start_local_testnet.sh` will generate all of the necessary genesis information, build and bootstrap a network of QRL 2.0 nodes
+Running the `start_local_testnet.sh` script will generate all of the necessary genesis information and bootstrap a network of QRL 2.0 nodes:
 
-1. Generate Execution Layer (EL) & Consensus Layer (CL) genesis information using [the zond-genesis-generator](https://github.com/theQRL/zond-genesis-generator).
-2. Configure & bootstrap a network of QRL 2.0 nodes of *n* size using the genesis data generated above
-3. Spin up a [transaction spammer](https://github.com/MariusVanDerWijden/tx-fuzz) to send fake transactions to the network
-4. Spin up and connect a [testnet verifier](https://github.com/ethereum/merge-testnet-verifier)
-5. Spin up a Grafana and Prometheus instance to observe the network
+1. Generate Execution Layer (EL) & Consensus Layer (CL) genesis information using [the qrl-genesis-generator](https://github.com/theQRL/qrl-genesis-generator), including the prefunded accounts listed in `network_params.yaml`.
+2. Configure & bootstrap a network of QRL 2.0 nodes of *n* size using the genesis data generated above.
+3. Launch a `clef` remote signer for the validator clients (enabled by `use_remote_signer: true` in the default `network_params.yaml`).
 
-Additionally, there are optional features that can be enabled bringing further functionality. These are enabled via flags or parameter files at runtime.
+No additional services are launched by default (`additional_services` defaults to `[]`). Optional services and features can be enabled via the parameter file at runtime, for example:
 
-- Block until the Beacon nodes finalize an epoch (i.e. finalized_epoch > 0)
-- Spin up & configure parameters for the infrastructure behind Flashbot's implementation of PBS using `mev-boost`, in either `full` or `mock` mode. More details [here](https://github.com/theQRL/qrl-package/?tab=readme-ov-file#proposer-builder-separation-pbs-emulation).
-- Spin up & connect the network to a [beacon metrics gazer service](https://github.com/dapplion/beacon-metrics-gazer) to collect network-wide participation metrics.
-- Spin up and connect a [JSON RPC Snooper](https://github.com/ethDreamer/json_rpc_snoop) to the network log responses & requests between the EL engine API and the CL client.
-- Specify extra parameters to be passed in for any of the: CL client Beacon, and CL client validator, and/or EL client containers
-- Specify the required parameters for the nodes to reach an external block building network
-- Generate keystores for each node in parallel
+- A transaction spammer (`tx_spammer`) to send fake transactions to the network
+- Prometheus and Grafana (`prometheus_grafana`) to observe the network
+- Block explorers (`dora`, `blockscout`, `full_beaconchain_explorer`)
+- Block until the Beacon nodes finalize an epoch (`wait_for_finalization`)
+- Spin up & configure the infrastructure behind proposer-builder separation using `mev-boost`, in either `full` or `mock` mode. More details [here](https://github.com/theQRL/qrl-package?tab=readme-ov-file#proposer-builder-separation-pbs-emulation).
+- Spin up and connect a JSON-RPC snooper (`snooper_enabled`) to log requests & responses between the EL engine API and the CL client.
+- Specify extra parameters to be passed in for any of the: CL client Beacon, CL client validator, and/or EL client containers
+- Generate keystores for each node in parallel (`parallel_keystore_generation`)
 
 #### Node Containers
 
@@ -55,7 +54,9 @@ When deploying the QRL qrl-package by default you will spin up and deploy an enc
 
 - Execution Layer Nodes (`el-#-gqrl-qrysm`)
 - Consensus Layer Nodes (` cl-#-qrysm-gqrl`)
-- Validation enabled Consensus Nodes (`vc-#-gqrl-qrysm `)  
+- Validation enabled Consensus Nodes (`vc-#-gqrl-qrysm`)
+
+plus a `signer-clef` remote signer service used by the validator clients.
 
 :::info 
 This behavior can be configured in the `network_params.yaml` file under `participants.count` which default is set to 2.
@@ -78,54 +79,57 @@ kurtosis enclave inspect local-testnet
 :::details Example Output
 
 ```bash
-fr1t2@qrl-node-1:~$ kurtosis enclave inspect local-testnet
+user@qrl-node:~$ kurtosis enclave inspect local-testnet
 Name:            local-testnet
-UUID:            220a9b86bb73
+UUID:            17a6aeb3b39c
 Status:          RUNNING
-Creation Time:   Fri, 25 Jul 2025 06:39:06 MDT
+Creation Time:   Fri, 11 Dec 2026 11:39:04 CST
 Flags:
 
 ========================================= Files Artifacts =========================================
 UUID           Name
-3ffcdc3d7520   1-qrysm-gqrl-0-63
-5aa297072851   2-qrysm-gqrl-64-127
-2141c67b8c24   el_cl_genesis_data
-6aeb5a7cafcf   final-genesis-timestamp
-6a761a3e555f   genesis-el-cl-env-file
-34d3846e9be7   jwt_file
-0b90a6ac3842   keymanager_file
-4bb996b882a0   qrysm-password
-cce61740d239   validator-ranges
+4101443c8578   1-qrysm-gqrl-0-63
+f0f2da2b27ba   2-qrysm-gqrl-64-127
+0b7817443d31   clef
+16c7f10168b8   el_cl_genesis_data
+6f1a335f0c06   final-genesis-timestamp
+aa59a3158a98   genesis-el-cl-env-file
+38ffab3215ec   jwt_file
+b39ac062a0ed   keymanager_file
+fc02e48144ad   qrysm-password
+abdd5f18f493   validator-ranges
 
 ========================================== User Services ==========================================
 UUID           Name                                             Ports                                         Status
-f3249da5cd1f   cl-1-qrysm-gqrl                                 http: 3500/tcp -> http://127.0.0.1:32784      RUNNING
-                                                                metrics: 8080/tcp -> http://127.0.0.1:32787
-                                                                profiling: 6060/tcp -> 127.0.0.1:32786
-                                                                rpc: 4000/tcp -> 127.0.0.1:32785
-                                                                tcp-discovery: 13000/tcp -> 127.0.0.1:32788
-                                                                udp-discovery: 12000/udp -> 127.0.0.1:32770
-1dd98046504b   cl-2-qrysm-gqrl                                 http: 3500/tcp -> http://127.0.0.1:32789      RUNNING
-                                                                metrics: 8080/tcp -> http://127.0.0.1:32792
-                                                                profiling: 6060/tcp -> 127.0.0.1:32791
-                                                                rpc: 4000/tcp -> 127.0.0.1:32790
-                                                                tcp-discovery: 13000/tcp -> 127.0.0.1:32793
-                                                                udp-discovery: 12000/udp -> 127.0.0.1:32771
-355566e78113   el-1-gqrl-qrysm                                 engine-rpc: 8551/tcp -> 127.0.0.1:32776       RUNNING
-                                                                metrics: 9001/tcp -> http://127.0.0.1:32777
-                                                                rpc: 8545/tcp -> 127.0.0.1:32774
-                                                                tcp-discovery: 30303/tcp -> 127.0.0.1:32778
-                                                                udp-discovery: 30303/udp -> 127.0.0.1:32768
-                                                                ws: 8546/tcp -> 127.0.0.1:32775
-9924787dbaa9   el-2-gqrl-qrysm                                 engine-rpc: 8551/tcp -> 127.0.0.1:32781       RUNNING
-                                                                metrics: 9001/tcp -> http://127.0.0.1:32782
-                                                                rpc: 8545/tcp -> 127.0.0.1:32779
-                                                                tcp-discovery: 30303/tcp -> 127.0.0.1:32783
-                                                                udp-discovery: 30303/udp -> 127.0.0.1:32769
-                                                                ws: 8546/tcp -> 127.0.0.1:32780
-99eff6cbb5c4   validator-key-generation-cl-validator-keystore   <none>                                        RUNNING
-f2241347254b   vc-1-gqrl-qrysm                                 metrics: 8080/tcp -> http://127.0.0.1:32794   RUNNING
-7485bdadc86f   vc-2-gqrl-qrysm                                 metrics: 8080/tcp -> http://127.0.0.1:32795   RUNNING
+084121e34271   cl-1-qrysm-gqrl                                  http: 3500/tcp -> http://127.0.0.1:32798      RUNNING
+                                                                metrics: 8080/tcp -> http://127.0.0.1:32801
+                                                                profiling: 6060/tcp -> 127.0.0.1:32800
+                                                                rpc: 4000/tcp -> 127.0.0.1:32799
+                                                                tcp-discovery: 13000/tcp -> 127.0.0.1:32802
+                                                                udp-discovery: 12000/udp
+08b51c6c83fe   cl-2-qrysm-gqrl                                  http: 3500/tcp -> http://127.0.0.1:32803      RUNNING
+                                                                metrics: 8080/tcp -> http://127.0.0.1:32806
+                                                                profiling: 6060/tcp -> 127.0.0.1:32805
+                                                                rpc: 4000/tcp -> 127.0.0.1:32804
+                                                                tcp-discovery: 13000/tcp -> 127.0.0.1:32807
+                                                                udp-discovery: 12000/udp
+27f11be6606a   clef-files-generation-el-clef                    <none>                                        RUNNING
+e028d3719c6e   el-1-gqrl-qrysm                                  engine-rpc: 8551/tcp -> 127.0.0.1:32790       RUNNING
+                                                                metrics: 9001/tcp -> http://127.0.0.1:32791
+                                                                rpc: 8545/tcp -> 127.0.0.1:32788
+                                                                tcp-discovery: 30303/tcp -> 127.0.0.1:32792
+                                                                udp-discovery: 30303/udp
+                                                                ws: 8546/tcp -> 127.0.0.1:32789
+fac01cb151e5   el-2-gqrl-qrysm                                  engine-rpc: 8551/tcp -> 127.0.0.1:32795       RUNNING
+                                                                metrics: 9001/tcp -> http://127.0.0.1:32796
+                                                                rpc: 8545/tcp -> 127.0.0.1:32793
+                                                                tcp-discovery: 30303/tcp -> 127.0.0.1:32797
+                                                                udp-discovery: 30303/udp
+                                                                ws: 8546/tcp -> 127.0.0.1:32794
+206c3de8ac01   signer-clef                                      http: 8550/tcp -> http://127.0.0.1:32787      RUNNING
+c6892efe306d   validator-key-generation-cl-validator-keystore   <none>                                        RUNNING
+211b18b27e51   vc-1-gqrl-qrysm                                  metrics: 8080/tcp -> http://127.0.0.1:32808   RUNNING
+bace447aac70   vc-2-gqrl-qrysm                                  metrics: 8080/tcp -> http://127.0.0.1:32809   RUNNING
 ```
 :::
 
@@ -377,18 +381,21 @@ Stop the private network and rebuild anytime you make changes to the configurati
 
 ### network_params.yaml
 
-The `qrysm/scripts/local_testnet
-/network_params.yaml` file manages the setup of the private network and is referenced when launching nodes and connecting network components together.
+The `qrysm/scripts/local_testnet/network_params.yaml` file manages the setup of the private network and is referenced when launching nodes and connecting network components together.
 
-Modify this file before launching the `start_lical_testnet.sh` script to pick up the changes. You can also launch the script with the `-n $NETWORK_PARAMS_YAML` file where `$NETWORK_PARAMS_YAML` is your custom configuration. 
+Modify this file before launching the `start_local_testnet.sh` script to pick up the changes. You can also launch the script with the `-n $NETWORK_PARAMS_YAML` file where `$NETWORK_PARAMS_YAML` is your custom configuration. 
 
-```bash
+```yaml
 # Full configuration reference [here](https://github.com/theQRL/qrl-package?tab=readme-ov-file#configuration).
 participants:
   - el_type: gqrl
-    el_image: qrledger/go-zond:stable
+    el_image: qrledger/go-qrl:stable
     cl_type: qrysm
     cl_image: qrledger/qrysm:beacon-chain-latest
+    cl_extra_params:
+      - "--min-sync-peers=0"
+      - "--minimum-peers-per-subnet=0"
+      - "--sync-from=head"
     # local build
     # cl_image: theqrl-dev/qrysm-beacon-chain:latest
     vc_type: qrysm
@@ -396,11 +403,25 @@ participants:
     # local build
     # vc_image: theqrl-dev/qrysm-validator:latest
     count: 2
-    # use_remote_signer: true
-    # remote_signer_type: clef
+    use_remote_signer: true
+    remote_signer_type: clef
+    remote_signer_auto_approve: true
+    # remote_signer_image: qrledger/go-qrl:alltools-stable
 network_params:
   preset: "mainnet"
-  prefunded_accounts: '{"Z25941dC771bB64514Fc8abBce970307Fb9d477e9": {"balance": "10ETH"}, "Z4107be99052d895e3ee461C685b042Aa975ab5c0": {"balance": "1ETH"}, "Z2099d76d9a34cdd2694c4dc703930a6fbbc1d402": {"balance": "2000000ETH"}, "Z2018DcfF6a42061E4203d3b8cbF48E9B890Cbdf2": {"balance": "2000000ETH"}}'
+  prefunded_accounts:
+    Q738a3bdbcd5e0924d4923ebedfc378dd9111c977bb36116394e900761c741636cb1b9eff5fba549af1f624fed38d628aa1cc1d8f158def9e58eae84d3645a7a7:
+      balance: "2000000QRL"
+    Qd5812f6cf4a0f645aa620cd57319a0ed649dd8f5519a9dde7770ae5b0e49e547985f35eb972a2a07041561aa39c65a3991478f9b1e6749e05277dcf58a9a8b72:
+      balance: "2000000QRL"
+    Qa5aedb928f8300de98c66bb4bb66b9bb137e9a17e9d41039d98a664671b7c8a34bf63d49800d4ff8f4fd28aef583920e018988d994651b6f0f5966b1dbe11a8b:
+      balance: "2000000QRL"
+  light_kdf_enabled: True
+  # withdrawal_address: "Q0838A121A6e4dd8A51e7437b152FaBBc76a173f077132F2C2ED021c7B0991E70da4dba44e9ec00984a90f28dfb0aabbd"
+  # genesis_delay: 150 # required if light kdf is disabled!
+
+qrl_genesis_generator_params:
+  image: qrledger/qrysm:qrl-genesis-generator-latest
 
 # global_log_level: debug
 
@@ -409,7 +430,7 @@ network_params:
 #  - tx_spammer
 
 # tx_spammer_params:
-#   image: qrledger/zond-tx-spammer:latest
+#   image: qrledger/qrl-tx-spammer:latest
 #   scenario: eoatx
 #   throughput: 100
 #   max_pending: 100
@@ -420,7 +441,9 @@ network_params:
 
 :::details full network_params.yaml configuration file
 
-```bash
+This reference is taken from the [`qrl-package` README](https://github.com/theQRL/qrl-package?tab=readme-ov-file#configuration), which remains the authoritative source.
+
+```yaml
 # Specification of the participants in the network
 participants:
   # EL(Execution Layer) Specific flags
@@ -430,12 +453,12 @@ participants:
 
     # The Docker image that should be used for the EL client; leave blank to use the default for the client type
     # Defaults by client:
-    # - gqrl: qrledger/go-zond:stable
+    # - gqrl: qrledger/go-qrl:stable
     el_image: ""
 
     # The log level string that this participant's EL client should log at
     # If this is emptystring then the global `logLevel` parameter's value will be translated into a string appropriate for the client (e.g. if
-    # global `logLevel` = `info` then Gzond would receive `3`)
+    # global `logLevel` = `info` then Gqrl would receive `3`)
     # If this is not emptystring, then this value will override the global `logLevel` setting to allow for fine-grained control
     # over a specific participant's logging
     el_log_level: ""
@@ -603,9 +626,17 @@ participants:
     # Defaults to clef
     remote_signer_type: "clef"
 
+    # Whether clef approves signing requests for its development accounts
+    # automatically, without any interactive confirmation. Requests are
+    # approved through an attested ruleset restricted to that account.
+    # Development networks only: anyone who can reach the node can spend
+    # from the clef-managed accounts when this is enabled.
+    # Defaults to false
+    remote_signer_auto_approve: false
+
     # The Docker image that should be used for the remote signer
-    # Defaults to "qrledger/go-zond:alltools-stable"
-    remote_signer_image: "qrledger/go-zond:alltools-stable"
+    # Defaults to "qrledger/go-qrl:alltools-stable"
+    remote_signer_image: "qrledger/go-qrl:alltools-stable"
 
     # A list of optional extra env_vars the remote signer container should spin up with
     remote_signer_extra_env_vars: {}
@@ -666,9 +697,9 @@ participants:
     # Default to null
     snooper_enabled: null
 
-    # Enables Ethereum Metrics Exporter for this participant. Can be set globally.
-    # Defaults null and then set to global ethereum_metrics_exporter_enabled (false)
-    ethereum_metrics_exporter_enabled: null
+    # Enables QRL Metrics Exporter for this participant. Can be set globally.
+    # Defaults null and then set to global qrl_metrics_exporter_enabled (false)
+    qrl_metrics_exporter_enabled: null
 
     # Enables Xatu Sentry for this participant. Can be set globally.
     # Defaults null and then set to global xatu_sentry_enabled (false)
@@ -726,10 +757,13 @@ network_params:
   network_id: "3151908"
 
   # The address of the staking contract address
-  deposit_contract_address: "Z4242424242424242424242424242424242424242"
+  deposit_contract_address: "Q42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
 
   # Number of seconds per slot on the Beacon chain
   seconds_per_slot: 60
+
+  # Number of slots per epoch on the Beacon chain
+  slots_per_epoch: 128
 
   # The number of validator keys that each CL validator node should get
   num_validator_keys_per_node: 64
@@ -742,10 +776,15 @@ network_params:
   preregistered_validator_count: 0
 
   # How long you want the network to wait before starting up
-  genesis_delay: 20
+  genesis_delay: 40
 
-  # The gas limit of the network set at genesis
+  # The gas limit of the genesis block only. Defaults to 30000000
+  # gqrl gives every later block a gas limit of 20000000 (the protocol maximum), whatever this is set to
   genesis_gaslimit: 30000000
+
+  # Reduce key-derivation RAM & CPU usage at some expense of KDF strength
+  # Defaults to false
+  light_kdf_enabled: false
 
   # Max churn rate for the network
   # Defaults to 8
@@ -756,21 +795,21 @@ network_params:
   churn_limit_quotient: 65536
 
   # Ejection balance
-  # Defaults to 16ETH
-  # 16000000000 gwei
-  ejection_balance: 16000000000
+  # Defaults to 20000QRL
+  # 20000000000000 shor
+  ejection_balance: 20000000000000
 
-  # ETH1 follow distance
-  # Defaults to 2048
-  eth1_follow_distance: 2048
+  # Execution follow distance
+  # Defaults to 512
+  execution_follow_distance: 512
 
   # The number of epochs to wait validators to be able to withdraw
-  # Defaults to 256 epochs ~27 hours
-  min_validator_withdrawability_delay: 256
+  # Defaults to 16 epochs
+  min_validator_withdrawability_delay: 16
 
   # The period of the shard committee
-  # Defaults to 256 epoch ~27 hours
-  shard_committee_period: 256
+  # Defaults to 16 epochs
+  shard_committee_period: 16
 
   # Network sync base url for syncing public networks from a custom snapshot (mostly useful for shadowforks)
   # Defaults to "https://snapshots.ethpandaops.io/"
@@ -799,9 +838,9 @@ network_params:
   additional_preloaded_contracts: {}
   # Example:
   # additional_preloaded_contracts: '{
-  #  "Z123463a4B065722E99115D6c222f267d9cABb524":
+  #  "Q11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111":
   #   {
-  #     balance: "1ETH",
+  #     balance: "1QRL",
   #     code: "0x1234",
   #     storage: {},
   #     nonce: 0,
@@ -816,17 +855,21 @@ network_params:
   # A number of prefunded accounts to be created
   # Defaults to no prefunded accounts
   # Example:
-  # prefunded_accounts: '{"Z25941dC771bB64514Fc8abBce970307Fb9d477e9": {"balance": "10ETH"}}'
-  # 10ETH to the account Z25941dC771bB64514Fc8abBce970307Fb9d477e9
+  # prefunded_accounts: '{"Qa73c065f7018cc0cfff98028d8ef1ff746f5cb425bc8840a4cdc2a6eb717faa121a2e959a6a0dac2d7c38252d70e4541397b0967880f00b9bd0c4c5d0fc46b2d": {"balance": "10QRL"}}'
+  # 10QRL to the account Qa73c065f7018cc0cfff98028d8ef1ff746f5cb425bc8840a4cdc2a6eb717faa121a2e959a6a0dac2d7c38252d70e4541397b0967880f00b9bd0c4c5d0fc46b2d
   # To prefund multiple accounts, separate them with a comma
   #
-  # prefunded_accounts: '{"Z25941dC771bB64514Fc8abBce970307Fb9d477e9": {"balance": "10ETH"}, "Z4107be99052d895e3ee461C685b042Aa975ab5c0": {"balance": "1ETH"}}'
+  # prefunded_accounts: '{"Qa73c065f7018cc0cfff98028d8ef1ff746f5cb425bc8840a4cdc2a6eb717faa121a2e959a6a0dac2d7c38252d70e4541397b0967880f00b9bd0c4c5d0fc46b2d": {"balance": "10QRL"}, "Q9e6c9f4c6c1ce6db822f2ddcf5410d6e42167107051562ce5a50ee4aa72194202c235e9fa51cc51ebf82344c17c630631f2e9880e036b8ed07a659a61d5250bc": {"balance": "1QRL"}}'
   prefunded_accounts: {}
 
   # Maximum size of gossip messages in bytes
   # 10 * 2**20 (= 10485760, 10 MiB)
   # Defaults to 10485760 (10MB)
   gossip_max_size: 10485760
+
+  # Withdrawal address
+  # Default to "Q0838a121a6e4dd8a51e7437b152fabbc76a173f077132f2c2ed021c7b0991e70da4dba44e9ec00984a90f28dfb0aabbda1ddc9e98a76ab0acb6644c5e76fbbe8"
+  withdrawal_address: "Q0838a121a6e4dd8a51e7437b152fabbc76a173f077132f2c2ed021c7b0991e70da4dba44e9ec00984a90f28dfb0aabbda1ddc9e98a76ab0acb6644c5e76fbbe8"
 
 
 
@@ -936,7 +979,7 @@ assertoor_params:
   run_transaction_test: false
 
   # Run all-opcodes transaction test
-  # This test generates a transaction that triggers all EVM OPCODES once
+  # This test generates a transaction that triggers all QRVM OPCODES once
   # This test checks for:
   # - all-opcodes transaction success
   run_opcodes_transaction_test: false
@@ -977,9 +1020,9 @@ global_log_level: "info"
 # Default to false
 snooper_enabled: false
 
-# Enables Ethereum Metrics Exporter for all participants
+# Enables QRL Metrics Exporter for all participants
 # Defaults to false
-ethereum_metrics_exporter_enabled: false
+qrl_metrics_exporter_enabled: false
 
 # Parallelizes keystore generation so that each node has keystores being generated in their own container
 # This will result in a large number of containers being spun up than normal. We advise users to only enable this on a sufficiently large machine or in the cloud as it can be resource consuming on a single machine.
@@ -1114,10 +1157,10 @@ checkpoint_sync_url: ""
 # Transaction spammer params
 tx_spammer_params:
   # The image to use for tx spammer
-  image: theqrl/zond-tx-spammer:latest
-  # The scenario to use (see https://github.com/theQRL/zond-tx-spammer)
+  image: theqrl/qrl-tx-spammer:latest
+  # The scenario to use (see https://github.com/theQRL/qrl-tx-spammer)
   # Valid scenarios are:
-  #  eoatx, erctx, deploytx, depoy-destruct, gasburnertx
+  #  eoatx, sqrctx, deploytx, depoy-destruct, gasburnertx
   # Defaults to eoatx
   scenario: eoatx
   # Throughput of tx spammer
@@ -1133,10 +1176,10 @@ tx_spammer_params:
   # Defaults to empty
   tx_spammer_extra_args: []
 
-# QRL 2.0 genesis generator params
-zond_genesis_generator_params:
-  # The image to use for zond genesis generator
-  image: qrledger/qrysm:zond-genesis-generator-latest
+# QRL genesis generator params
+qrl_genesis_generator_params:
+  # The image to use for qrl genesis generator
+  image: qrledger/qrysm:qrl-genesis-generator-latest
 
 # Global parameter to set the exit ip address of services and public ports
 port_publisher:
@@ -1196,7 +1239,7 @@ usage: ./start_local_testnet.sh <Options>
 
 Options:
    -e: enclave name                                default: local-testnet
-   -b: whether to build Qrysm docker image         default: true
+   -b: whether to build Qrysm docker image         default: false
    -n: kurtosis network params file path           default: /home/fr1t2/qrysm/scripts/local_testnet/network_params.yaml
    -p: enable builder proposals
    -c: CI mode, run without other additional services like Grafana and explorer
@@ -1205,17 +1248,20 @@ Options:
 ```
 
 
-A helpful command option is to avoid rebuilding Qrysm each time the testnet starts, this is only needed if there have been changes to the core components. To avoid this extra work, use the command:
+By default the script uses the published `qrledger/qrysm` Docker images and does not rebuild Qrysm. Building is only needed if you have made changes to Qrysm itself. To build local images (requires [Bazel](https://bazel.build/install)), use the command:
 
 ```bash
-./start_local_testnet.sh -b false
+./start_local_testnet.sh -b true
 ```
+
+Then set `cl_image` / `vc_image` in `network_params.yaml` to the local builds (`theqrl-dev/qrysm-beacon-chain:latest` and `theqrl-dev/qrysm-validator:latest`).
 
 
 ## References
 
 - Pre-configured Kurtosis Package for QRL: [`qrl-package`](https://github.com/theQRL/qrl-package/tree/main)
 - QRL 2.0 Private Network [Scripts and Config](https://github.com/theQRL/qrysm/tree/main/scripts/local_testnet)
+- Pinned `qrl-package` version used by the scripts: see `QRL_PKG_VERSION` in [`start_local_testnet.sh`](https://github.com/theQRL/qrysm/blob/main/scripts/local_testnet/start_local_testnet.sh)
 - Ethereum Kurtosis [fundamentals documentation](https://geth.ethereum.org/docs/fundamentals/kurtosis)
 - Kurtosis [CLI reference](https://docs.kurtosis.com/cli)
 - QRL `qrl-package` [architecture documentation](https://github.com/theQRL/qrl-package/blob/main/docs/architecture.md)

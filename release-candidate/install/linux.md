@@ -2,7 +2,7 @@
 layout: doc
 outline: deep
 title: "Linux Install"
-description: "This page contains instructions for installing the QRL 2.0 Testnet V2 on Linux"
+description: "This page contains instructions for installing QRL 2.0 RC1 on Linux"
 ---
 
 
@@ -11,26 +11,18 @@ description: "This page contains instructions for installing the QRL 2.0 Testnet
 {{ $frontmatter.description}}
 
 ::: info NOTES
-Being tested on Ubuntu 24.04
+Tested on Ubuntu 26.04 LTS
 :::
 
 ## Install prerequisites  
 
-**Fedora**
-
-```bash
-sudo dnf install @development-tools
-```
-
-**Ubuntu 24.04**
+**Ubuntu 26.04**
 
 ```bash
 sudo apt install build-essential git curl screen
 ```
 
 ### Install gobrew
-
-**Either Fedora, Ubuntu or Mac**
 
 ```bash
 curl -sL https://raw.githubusercontent.com/kevincobain2000/gobrew/master/git.io.sh | bash
@@ -42,13 +34,13 @@ Be sure to add the installation path to your `~/.bashrc` as instructed at the en
 
 ## Setup the environment
 
-Make your QRL 2.0 directory. This is where the QRL 2.0 Testnet V2 repos, binaries, and data will be held.
+Make your QRL 2.0 directory. This is where the QRL 2.0 RC1 repos, binaries, and data will be held.
 
 ```bash
-mkdir ~/zond-testnet/ && cd ~/zond-testnet/
+mkdir ~/qrl-rc1/ && cd ~/qrl-rc1/
 ```
 
-Clone the go-qrl and qrysm GitHub repositories inside of the `~/zond-testnet/` directory, which we'll build from.
+Clone the go-qrl and qrysm GitHub repositories inside of the `~/qrl-rc1/` directory, which we'll build from.
 
 ```bash
 git clone https://github.com/theQRL/go-qrl.git
@@ -57,10 +49,11 @@ git clone https://github.com/theQRL/qrysm.git
 
 ## Build QRL 2.0 binaries
 
-First, make sure you're using `golang 1.25`
+First, make sure you're using Go 1.26: `1.26.5` or a later 1.26.x release (required by both `go-qrl` and `qrysm`). Go 1.27 isn't supported yet, as `qrysm` doesn't build with it. The `@latest` suffix selects the newest 1.26.x patch release:
 
 ```bash
-gobrew use 1.25
+gobrew use 1.26@latest
+go version
 ```
 
 ### gqrl (Execution Layer)
@@ -69,7 +62,7 @@ gqrl is the official Golang execution layer implementation of the QRL 2.0 protoc
 
 ``` bash
 cd go-qrl/
-make all
+make gqrl
 cp build/bin/gqrl ../
 cd ..
 ```
@@ -82,11 +75,12 @@ cd qrysm
 go build -o=../qrysmctl ./cmd/qrysmctl
 go build -o=../beacon-chain ./cmd/beacon-chain
 go build -o=../validator ./cmd/validator
+cd ..
 ```
 
 ## Next steps
 
-After building the binaries, you'll want to run them, so head to our [Running](/testnet/running/linux) page.
+After building the binaries, you'll want to run them, so head to our [Running](/release-candidate/running/linux) page.
 
 ## Troubleshooting
 

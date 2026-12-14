@@ -126,9 +126,14 @@
 
 :root {
   --vp-custom-block-tip-border: transparent;
-  --vp-custom-block-tip-text: var(vp-c-default-1);
+  --vp-custom-block-tip-text: var(--vp-c-text-1);
   --vp-custom-block-tip-bg: var(--vp-c-tip-soft);
   --vp-custom-block-tip-code-bg: rgba(100, 108, 255, 0.14);
+}
+
+/* The light tip background is solid; dark mode needs a translucent one so the light text stays readable. */
+.dark {
+  --vp-c-tip-soft: rgba(74, 175, 255, 0.16);
 }
 
 /**
@@ -139,3 +144,23 @@
   --docsearch-primary-color: var(--vp-c-brand-1) !important;
 }
 
+
+/**
+ * Component: Local Nav
+ * -------------------------------------------------------------------------- */
+
+/* Between 960px and 1279px VitePress hides the "On this page" bar on pages
+   without section headings, which moves their title up. Keep the bar (it shows
+   "Return to top" instead, as on mobile) so the title sits at the same height
+   on every page. */
+@media (min-width: 960px) and (max-width: 1279px) {
+  body .VPLocalNav.has-sidebar.empty {
+    display: block;
+  }
+}
+
+/* API reference pages: no "On this page" column, so give Swagger UI the room,
+   but keep lines readable on wide screens */
+.api-reference .VPDoc .content-container {
+  max-width: 1000px;
+}

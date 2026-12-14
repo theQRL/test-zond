@@ -6,8 +6,18 @@
 import { ref, onMounted, defineProps } from 'vue'
 
 const props = defineProps({
-  specUrl: { type: String, required: true }
+  specUrl: { type: String, required: true },
+  // JSON-RPC specs list each method as its own path (e.g. /qrl_blockNumber)
+  // for readability, but the node only answers at the endpoint root.
+  jsonRpc: { type: Boolean, default: false }
 })
+
+const toEndpointRoot = (req) => {
+  const url = new URL(req.url, window.location.href)
+  url.pathname = url.pathname.replace(/\/[A-Za-z0-9]+_[A-Za-z0-9_]+$/, '/')
+  req.url = url.toString()
+  return req
+}
 
 const swaggerContainer = ref(null)
 
@@ -26,7 +36,10 @@ onMounted(async () => {
       presets: [window.SwaggerUIBundle.presets.apis],
       layout: 'BaseLayout',
       deepLinking: true,
-      defaultModelsExpandDepth: 0
+      defaultModelsExpandDepth: 0,
+      ...(props.jsonRpc && {
+        requestInterceptor: (req) => (req.loadSpec ? req : toEndpointRoot(req))
+      })
     })
   }
   document.head.appendChild(script)
@@ -35,7 +48,7 @@ onMounted(async () => {
 
 <style scoped>
 .swagger-ui-container {
-  margin: 0 -24px;
+  margin: 32px 0 0;
 }
 
 /* Hide the default Swagger topbar */
@@ -318,10 +331,6 @@ onMounted(async () => {
   color: var(--vp-c-text-2) !important;
 }
 
-:deep(.swagger-ui .info) {
-  margin: 20px 0;
-}
-
 :deep(.swagger-ui .wrapper) {
   background: transparent !important;
 }
@@ -526,9 +535,24 @@ onMounted(async () => {
    Expand/collapse arrows & icons
    ======================================================================== */
 
+/* The arrow paths use fill="currentColor", so they follow `color`, which
+   Swagger leaves black on these buttons */
+:deep(.swagger-ui .expand-operation),
+:deep(.swagger-ui .opblock-control-arrow),
+:deep(.swagger-ui .models-control),
 :deep(.swagger-ui .expand-operation svg),
+:deep(.swagger-ui .opblock-control-arrow svg),
 :deep(.swagger-ui .arrow) {
+  color: var(--vp-c-text-2) !important;
   fill: var(--vp-c-text-2) !important;
+}
+
+:deep(.swagger-ui .opblock-summary:hover .opblock-control-arrow),
+:deep(.swagger-ui .opblock-summary:hover .opblock-control-arrow svg),
+:deep(.swagger-ui .opblock-tag:hover .expand-operation),
+:deep(.swagger-ui .opblock-tag:hover .expand-operation svg) {
+  color: var(--vp-c-text-1) !important;
+  fill: var(--vp-c-text-1) !important;
 }
 
 :deep(.swagger-ui .model-toggle::after) {
@@ -737,5 +761,357 @@ onMounted(async () => {
 :deep(.swagger-ui .headers-wrapper pre) {
   background: var(--vp-c-bg-soft) !important;
   color: var(--vp-c-text-1) !important;
+}
+
+/* ========================================================================
+   Layout & spacing
+   ======================================================================== */
+
+/* Undo VitePress's .vp-doc table styles (block display, filled rows, a
+   border on every cell), which otherwise apply to Swagger's tables */
+:deep(.swagger-ui table) {
+  display: table;
+  width: 100%;
+  margin: 0;
+  overflow: visible;
+}
+
+:deep(.swagger-ui tr) {
+  background-color: transparent !important;
+  border: none;
+}
+
+:deep(.swagger-ui th),
+:deep(.swagger-ui td) {
+  border: none;
+}
+
+:deep(.swagger-ui table thead tr th),
+:deep(.swagger-ui table thead tr td) {
+  border-bottom: 1px solid var(--vp-c-divider) !important;
+}
+
+:deep(.swagger-ui table tbody tr + tr td) {
+  border-top: 1px solid var(--vp-c-divider) !important;
+}
+
+/* Line up with the page text instead of Swagger's own gutters */
+:deep(.swagger-ui .wrapper) {
+  max-width: none;
+  padding: 0;
+}
+
+/* The page heading already names the API; keep only the description */
+:deep(.swagger-ui .info hgroup.main) {
+  display: none;
+}
+
+:deep(.swagger-ui .info) {
+  margin: 0 0 24px;
+}
+
+:deep(.swagger-ui .info .description p) {
+  margin: 0 0 12px;
+}
+
+/* Servers panel */
+:deep(.swagger-ui .scheme-container) {
+  margin: 0 0 32px;
+  padding: 16px 20px;
+  border: 1px solid var(--vp-c-divider) !important;
+  border-radius: 8px;
+}
+
+:deep(.swagger-ui .scheme-container .schemes) {
+  display: block;
+}
+
+:deep(.swagger-ui .scheme-container .schemes > .schemes-server-container) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 32px;
+}
+
+:deep(.swagger-ui .servers-title) {
+  margin: 0 0 6px;
+}
+
+:deep(.swagger-ui .servers > label) {
+  margin: 0;
+}
+
+:deep(.swagger-ui .servers > label select) {
+  min-width: 220px;
+  margin: 0;
+}
+
+:deep(.swagger-ui .computed-url) {
+  margin: 12px 0 0;
+}
+
+:deep(.swagger-ui .computed-url code) {
+  margin: 0 0 0 4px;
+  padding: 2px 6px;
+  font-size: 13px;
+}
+
+:deep(.swagger-ui .servers h4) {
+  margin: 12px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vp-c-text-1) !important;
+}
+
+:deep(.swagger-ui .servers table) {
+  margin: 0;
+}
+
+:deep(.swagger-ui .servers table td) {
+  padding: 4px 12px 4px 0;
+  border: none !important;
+  vertical-align: middle;
+}
+
+:deep(.swagger-ui .servers table td input) {
+  min-width: 260px;
+  margin: 0;
+}
+
+/* Tag (section) headers */
+:deep(.swagger-ui .opblock-tag-section) {
+  margin-bottom: 24px;
+}
+
+:deep(.swagger-ui .opblock-tag) {
+  margin: 0 0 12px;
+  padding: 8px 0;
+}
+
+:deep(.swagger-ui .opblock-tag small) {
+  padding: 0 0 0 12px;
+}
+
+/* Operation blocks */
+:deep(.swagger-ui .opblock) {
+  margin: 0 0 8px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+:deep(.swagger-ui .opblock .opblock-summary) {
+  padding: 6px 12px 6px 6px;
+  align-items: center;
+}
+
+:deep(.swagger-ui .opblock .opblock-summary-method) {
+  min-width: 64px;
+  padding: 5px 0;
+  border-radius: 4px;
+  text-align: center;
+}
+
+:deep(.swagger-ui .opblock .opblock-summary-path) {
+  padding: 0 10px;
+}
+
+:deep(.swagger-ui .opblock-summary-control:focus) {
+  outline: none;
+}
+
+/* Sections inside an expanded operation: a thin rule, not a heavy band */
+:deep(.swagger-ui .opblock .opblock-section-header) {
+  min-height: 0;
+  padding: 10px 20px;
+  background: transparent !important;
+  border-top: 1px solid var(--vp-c-divider);
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+:deep(.swagger-ui .opblock .opblock-section-header h4) {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+:deep(.swagger-ui .opblock .tab-header .tab-item h4 span) {
+  font-size: 14px;
+}
+
+:deep(.swagger-ui .opblock .opblock-description-wrapper),
+:deep(.swagger-ui .opblock .opblock-external-docs-wrapper),
+:deep(.swagger-ui .opblock .opblock-title_normal) {
+  margin: 0;
+  padding: 14px 20px;
+}
+
+:deep(.swagger-ui .opblock .opblock-description-wrapper p),
+:deep(.swagger-ui .opblock .opblock-description-wrapper .renderedMarkdown p) {
+  margin: 0;
+}
+
+:deep(.swagger-ui .opblock .opblock-description-wrapper .renderedMarkdown p + p) {
+  margin-top: 8px;
+}
+
+/* Parameters table */
+:deep(.swagger-ui .opblock .table-container) {
+  padding: 12px 20px;
+}
+
+:deep(.swagger-ui table.parameters) {
+  margin: 0;
+  padding: 0;
+}
+
+:deep(.swagger-ui table.parameters thead tr th) {
+  padding: 0 0 8px;
+}
+
+:deep(.swagger-ui table.parameters tbody tr td) {
+  padding: 10px 12px 10px 0;
+  vertical-align: top;
+}
+
+:deep(.swagger-ui table.parameters .parameters-col_name) {
+  width: 30%;
+  min-width: 140px;
+}
+
+:deep(.swagger-ui .parameters-col_description input),
+:deep(.swagger-ui .parameters-col_description select),
+:deep(.swagger-ui .parameters-col_description textarea) {
+  max-width: 100%;
+}
+
+:deep(.swagger-ui .opblock-body .body-param-options),
+:deep(.swagger-ui .opblock-body .opblock-section-request-body > div) {
+  padding: 0 20px;
+}
+
+/* Responses: one indent, no empty "Links" column */
+:deep(.swagger-ui .responses-inner) {
+  padding: 12px 20px 20px;
+}
+
+:deep(.swagger-ui .responses-inner > div > h4),
+:deep(.swagger-ui .responses-inner > div > h5) {
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+:deep(.swagger-ui table.responses-table) {
+  margin: 0;
+  padding: 0;
+}
+
+:deep(.swagger-ui .responses-table .response-col_links) {
+  display: none;
+}
+
+:deep(.swagger-ui table.responses-table thead tr td),
+:deep(.swagger-ui table.responses-table thead tr th) {
+  padding: 0 0 8px;
+}
+
+:deep(.swagger-ui table.responses-table thead .response-col_status) {
+  font-family: var(--vp-font-family-base) !important;
+  font-size: 12px;
+  color: var(--vp-c-text-2) !important;
+}
+
+:deep(.swagger-ui table.responses-table tbody tr td) {
+  padding: 14px 0;
+  vertical-align: top;
+}
+
+:deep(.swagger-ui table.responses-table .response-col_status) {
+  width: 64px;
+  padding-right: 12px;
+}
+
+:deep(.swagger-ui .response-col_description__inner p) {
+  margin: 0;
+}
+
+:deep(.swagger-ui .response-controls) {
+  padding: 8px 0 0;
+}
+
+:deep(.swagger-ui .response-control-media-type) {
+  padding: 0;
+  margin: 0;
+}
+
+:deep(.swagger-ui .response-control-media-type__accept-message) {
+  font-size: 12px;
+}
+
+:deep(.swagger-ui .model-example) {
+  margin: 8px 0 0;
+}
+
+:deep(.swagger-ui .model-example .tab) {
+  display: flex;
+  align-items: center;
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+:deep(.swagger-ui .model-example .tab li) {
+  margin: 0;
+}
+
+:deep(.swagger-ui .highlight-code) {
+  border: none !important;
+}
+
+:deep(.swagger-ui .highlight-code pre),
+:deep(.swagger-ui .opblock-body pre.microlight) {
+  margin: 0;
+  padding: 12px 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+:deep(.swagger-ui .model-box) {
+  padding: 12px 14px;
+}
+
+/* Try-it-out request and live response */
+:deep(.swagger-ui .execute-wrapper) {
+  padding: 12px 20px 16px;
+}
+
+:deep(.swagger-ui .execute-wrapper:empty) {
+  display: none;
+}
+
+:deep(.swagger-ui .btn-group) {
+  padding: 12px 20px 16px;
+}
+
+:deep(.swagger-ui .request-url),
+:deep(.swagger-ui .curl-command) {
+  margin: 0 0 12px;
+}
+
+:deep(.swagger-ui .live-responses-table) {
+  margin: 0 0 16px;
+}
+
+/* Models section at the bottom */
+:deep(.swagger-ui section.models) {
+  margin: 32px 0 0;
+  border-radius: 8px;
+}
+
+:deep(.swagger-ui section.models h4) {
+  padding: 12px 20px;
+  margin: 0;
+}
+
+:deep(.swagger-ui section.models .model-container) {
+  margin: 0 20px 8px;
+  border-radius: 6px;
 }
 </style>
