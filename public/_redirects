@@ -1,2 +1,6 @@
-/install /testnet/install/linux
-/beta-testnet/* /testnet 301!
+/install /release-candidate/install/linux
+/beta-testnet/* /release-candidate 301!
+
+# /testnet/ was renamed to /release-candidate/ (QRL 2.0 RC1)
+/testnet /release-candidate 301
+/testnet/* /release-candidate/:splat 301

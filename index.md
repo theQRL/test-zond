@@ -5,7 +5,7 @@ footer: true
 title: 'Documentation'
 
 hero:
-  name: "QRL 2.0 Testnet"
+  name: "QRL 2.0 RC1"
   text: Documentation
   tagline: Build with the next evolution of post-quantum secure distributed ledger technology
 #  image:
@@ -15,15 +15,15 @@ hero:
   actions:
     - theme: brand
       text: Get Started
-      link: /testnet/get-started
+      link: /release-candidate/get-started
     - theme: alt
       text: Issues?
       link: /reporting
 
 features:
-  - title: QRL 2.0 Testnet V2
-    details: Get started with the latest QRL 2.0 testnet network
-    link: /testnet
+  - title: QRL 2.0 RC1
+    details: Get started with the QRL 2.0 Release Candidate 1 (RC1)
+    link: /release-candidate
   - title: Reporting
     details: Report issues, get help, and connect to the core QRL team
     link: /reporting
