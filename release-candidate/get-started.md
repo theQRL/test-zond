@@ -27,7 +27,7 @@ Where to find the tools and services for RC1. Caveats are noted only where they'
 | Resource | Where to find it |
 | --- | --- |
 | Node software (`gqrl`, `qrysm`) | [Install guides](/release-candidate/install), built from `main` |
-| Network files (`genesis.json`, `genesis.ssz`, `config.yaml`) | [go-qrl-metadata](https://github.com/theQRL/go-qrl-metadata). **Not yet published:** downloads fail with a 404 until they are |
+| Network files (`genesis.json`, `genesis.ssz`, `config.yaml`) | [go-qrl-metadata](https://github.com/theQRL/go-qrl-metadata). |
 | Public bootnodes | Running guides for [Linux](/release-candidate/running/linux), [Mac](/release-candidate/running/mac) and [Windows](/release-candidate/running/windows) |
 | Faucet | [testnet-faucet.zond.com](https://testnet-faucet.zond.com/), see [Acquiring Test QRL](/release-candidate/usage/getting-zond) |
 | Block explorer | [explorer.qrl.dev](https://explorer.qrl.dev/) |
