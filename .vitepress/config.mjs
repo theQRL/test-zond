@@ -6,8 +6,9 @@ export default defineConfig({
   title: 'QRL 2.0',
   siteTitle: true,
   cleanUrls: true,
-  // Local upstream clones (gitignored) used as reference material, not site content
-  srcExclude: ['repo_reference/**', 'notes.md'],
+  // Local upstream clones (gitignored) used as reference material, not site content,
+  // and the threshold-signing proof of concept (its third_party clone has its own docs)
+  srcExclude: ['repo_reference/**', 'mpc-poc/**', 'notes.md'],
   // Let the dev server answer through Cloudflare tunnels (quick tunnels and test-zond.publicbits.dev)
   vite: { server: { allowedHosts: ['.trycloudflare.com', 'test-zond.publicbits.dev'] } },
   titleTemplate: 'QRL 2.0 | :title',
