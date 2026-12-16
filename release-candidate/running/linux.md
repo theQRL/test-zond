@@ -19,10 +19,6 @@ cd ~/qrl-rc1/
 
 Download the RC1 `genesis.json`, `genesis.ssz` and `config.yaml` files from the [go-qrl-metadata repository](https://github.com/theQRL/go-qrl-metadata/tree/main/testnet/rc1):
 
-::: warning Network files not published yet
-The RC1 network files aren't in the go-qrl-metadata repository yet, so these downloads currently fail with a 404 error. Until they're published, get `genesis.json`, `genesis.ssz` and `config.yaml` from the QRL team and put them in your `qrl-rc1` directory.
-:::
-
 ::: code-group
 
 ```bash [curl]

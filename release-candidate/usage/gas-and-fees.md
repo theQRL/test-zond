@@ -10,7 +10,7 @@ description: "How transaction fees are calculated on QRL 2.0 RC1, what common op
 {{ $frontmatter.description}}
 
 ::: warning Not final
-The gas costs on this page are those of `gqrl` v0.4.0-rc.1, which the public RC1 network runs. They are release-candidate values and may change before mainnet. The current RC1 values were checked against the public RC1 network on 12 December 2026.
+The gas costs on this page are those of `gqrl` v0.4.0-rc.1, which the public RC1 network runs. They are release-candidate values and may change before mainnet. The current RC1 values were checked against the public RC1 network on 15 December 2026.
 :::
 
 ## Units
@@ -42,10 +42,10 @@ The [QRL Web3 Wallet](/release-candidate/usage/web3-wallet)'s **Low**, **Market*
 
 ## Current values on RC1
 
-| Value | RC1 (12 December 2026) |
+| Value | RC1 (15 December 2026) |
 | --- | --- |
 | Base fee | 7 planck (effectively zero, as blocks are nearly empty) |
-| Suggested priority fee | 1 Shor (`qrl_maxPriorityFeePerGas`) |
+| Suggested priority fee | 2.5 Shor (`qrl_maxPriorityFeePerGas`). The node works it out from the tips paid in recent blocks, so it changes over time |
 | Block gas limit | 20,000,000 (fixed by the protocol) |
 
 To check the current values yourself, ask your node for the suggested gas price (base fee plus suggested priority fee):
@@ -66,7 +66,7 @@ curl -X POST -H "Content-Type: application/json" ^
 
 :::
 
-The result is in planck. `0x3b9aca07` is 1,000,000,007 planck: a 7 planck base fee plus a 1 Shor priority fee.
+The result is in planck. For example, `0x9502f907` is 2,500,000,007 planck: a 7 planck base fee plus a 2.5 Shor priority fee.
 
 To estimate the gas a particular transaction will use, call `qrl_estimateGas` (`web3.qrl.estimateGas` in `@theqrl/web3`). Wallets do this for you.
 
@@ -75,9 +75,12 @@ To estimate the gas a particular transaction will use, call `qrl_estimateGas` (`
 | Operation | Gas | QRL at 1 Shor | QRL at 2 Shor |
 | --- | --- | --- | --- |
 | QRL transfer | 21,000 | 0.000021 | 0.000042 |
-| Token transfer (measured with a test token on RC1) | about 36,000 | 0.000036 | 0.000072 |
+| Token transfer to an address that already holds the token | about 36,000 | 0.000036 | 0.000072 |
+| Token transfer to an address that has never held the token | about 53,000 | 0.000053 | 0.000106 |
 | ML-DSA-87 signature check in a contract | about 245,000 + contract logic | 0.000245 | 0.00049 |
-| XMSS signature check in a contract (tree height 10) | about 360,000 + contract logic | 0.00036 | 0.00072 |
+| XMSS signature check in a contract (tree height 10) | about 365,000 + contract logic | 0.000365 | 0.00073 |
+
+The token transfer rows were measured with a test token on `gqrl` v0.4.0-rc.1. The first transfer to an address costs more because it creates a new balance entry in the token's storage.
 
 The signature-check rows include the cost of sending the public key and signature as transaction data (see [below](#sending-keys-and-signatures-as-data)), but not the 21,000 base cost of the transaction.
 
@@ -95,7 +98,7 @@ Precompiled contracts are built into the node at fixed addresses. Hyperion contr
 | `0x06` | SHAKE256, 64-byte output | `shake256` | 240 + 48 per word |
 | `0x07` | XMSS signature verification | `xmssverify` | 96 × (3,279 + 4 × tree height) + 60 + 12 × ⌈(128 + message length) / 64⌉ |
 
-- **ML-DSA-87** costs a flat 125,000 gas. The full amount is charged even when the input is malformed. Hyperion's `mldsa87verify` returns `false` without calling the precompile if the public key, signature or context has the wrong length.
+- **ML-DSA-87** costs a flat 125,000 gas. The full amount is charged even when the input is malformed. Hyperion's `mldsa87verify` returns `false` without calling the precompile if the public key or signature has the wrong length, or the context is longer than 255 bytes.
 - **XMSS** is priced for the slowest possible verification, so the tree height makes little difference: about 316,000 gas at height 4, 319,000 at height 10 and 326,000 at height 30.
 - **SHAKE256** of a 2,592-byte ML-DSA-87 public key costs 2,208 gas.
 
@@ -108,10 +111,10 @@ Post-quantum keys and signatures are large, and transaction data costs 16 gas pe
 | ML-DSA-87 | 2,592 bytes | 4,627 bytes | about 116,500 gas (with the 64-byte message hash) |
 | XMSS (height 10) | 67 bytes | 2,500 bytes | about 41,600 gas |
 
-Measured on RC1, a transaction that calls the precompile directly costs 262,544 gas for ML-DSA-87 and 381,308 gas for XMSS (tree height 10, 32-byte message), including the 21,000 base cost.
+A transaction that calls the precompile directly costs about 262,000 gas for ML-DSA-87 and about 381,000 gas for XMSS (tree height 10, 32-byte message), including the 21,000 base cost. The exact figure varies by a few hundred gas with the number of zero bytes in the key and signature.
 
 ::: tip Storing public keys
-Storing a 2,592-byte public key in contract storage takes 41 storage slots, and reading it back costs more than sending it as data. A common pattern is to store only a hash of the key (`shake256` or `keccak512`) and have callers send the key with each call. The contract hashes the key it receives and compares the two hashes.
+Storing a 2,592-byte public key in contract storage takes 42 storage slots (41 for the key and one for its length), and reading it back costs more than sending it as data. A common pattern is to store only a hash of the key (`shake256` or `keccak512`) and have callers send the key with each call. The contract hashes the key it receives and compares the two hashes.
 :::
 
 ## Differences from Ethereum

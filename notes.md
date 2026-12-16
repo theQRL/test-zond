@@ -2,13 +2,6 @@
 
 Internal notes from testing. Not part of the published docs (`notes.md` is in `srcExclude` in `.vitepress/config.mjs`).
 
-## Remove before release
-
-Temporary additions in `.vitepress/config.mjs` for while the docs are being worked on:
-
-- The "Network files not published yet" warning under **Download the network files** on the Linux, Mac and Windows Running pages: remove it once `testnet/rc1` is in go-qrl-metadata and the `curl` downloads work.
-- `vite.server.allowedHosts`, which lets the dev server answer through the Cloudflare tunnel (test-zond.publicbits.dev).
-
 ## QRL Web3 Wallet v1.0.1: issues to report
 
 Found on 12 December 2026 in Chromium on Ubuntu 26.04 (VM `qrl-rc1-kurtosis-test`), on the built-in **QRL v2.0 RC1 Testnet** chain (public RPC, and the same through a local proxy on `127.0.0.1:8545`). To report at https://github.com/theQRL/qrl-web3-wallet/issues.
