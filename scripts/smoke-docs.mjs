@@ -41,7 +41,7 @@ assert(beacon.paths['/qrl/v1/beacon/genesis']?.get);
 assert(beacon.paths['/qrl/v1/node/syncing']?.get);
 const spec = JSON.stringify(execution);
 assert(!/Q[0-9a-fA-F]{40}"/.test(spec), 'Legacy 20-byte address example');
-assert(!spec.includes('0x5bc'), 'Legacy chain ID example');
+assert.equal(execution.components.schemas.QrlChainIdResponse.allOf[1].properties.result.example, '0x7e7e');
 assert(!spec.includes('^Q[a-f0-9]{40}$'), 'Legacy address pattern');
 console.log('Local documentation smoke checks passed');
 

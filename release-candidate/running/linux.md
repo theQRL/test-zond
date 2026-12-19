@@ -28,9 +28,9 @@ curl -fLO https://raw.githubusercontent.com/theQRL/go-qrl-metadata/91e7f6f7f9b98
 ```
 
 ```bash [wget]
-wget https://raw.githubusercontent.com/theQRL/go-qrl-metadata/91e7f6f7f9b985f633415db445179bf5377e2172/testnet/rc1/genesis.json
-wget https://raw.githubusercontent.com/theQRL/go-qrl-metadata/91e7f6f7f9b985f633415db445179bf5377e2172/testnet/rc1/genesis.ssz
-wget https://raw.githubusercontent.com/theQRL/go-qrl-metadata/91e7f6f7f9b985f633415db445179bf5377e2172/testnet/rc1/config.yaml
+wget -O genesis.json https://raw.githubusercontent.com/theQRL/go-qrl-metadata/91e7f6f7f9b985f633415db445179bf5377e2172/testnet/rc1/genesis.json
+wget -O genesis.ssz https://raw.githubusercontent.com/theQRL/go-qrl-metadata/91e7f6f7f9b985f633415db445179bf5377e2172/testnet/rc1/genesis.ssz
+wget -O config.yaml https://raw.githubusercontent.com/theQRL/go-qrl-metadata/91e7f6f7f9b985f633415db445179bf5377e2172/testnet/rc1/config.yaml
 ```
 
 :::

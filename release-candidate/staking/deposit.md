@@ -88,7 +88,7 @@ The tool shows the total amount, deposit contract address, and number of validat
 Deposits with an amount outside the allowed range (2,000 to 40,000 QRL) are skipped with an error instead of being sent.
 
 ::: danger Verify each deposit separately
-The tool can print `Successfully sent all validator deposits!` and exit normally **even if some or all deposits failed**. For each validator, require one `Deposit sent for validator` log line with a transaction hash. An `Unable to send transaction to contract: deposit data index: N` line means that deposit was not sent. Keep the transaction hashes and check each one on an explorer or through your node. Do not run `submit` again for a deposit that was sent; a retry can lock a second 40,000 QRL.
+The tool can print `Successfully sent all validator deposits!` and exit normally **even if some or all deposits failed**. For each validator, look for a `Deposit sent for validator` log line with a transaction hash. An `Unable to send transaction to contract: deposit data index: N` line means the tool did not receive a successful response; the transaction may still have been accepted. Before retrying, check the funding account's transactions on an explorer or through your node. Retrying an accepted deposit can lock a second 40,000 QRL.
 :::
 
 For each printed transaction hash, fetch its receipt from your local node:
@@ -110,7 +110,7 @@ Invoke-RestMethod -Uri 'http://127.0.0.1:8545' -Method Post -ContentType 'applic
 
 :::
 
-Replace `0x...` with the full hash from the log (`0x` plus 128 hexadecimal characters). A `null` result means the transaction has no receipt yet; check again after the node advances. Require `status: "0x1"` and the deposit contract from `config.yaml` in `to` (`Q` followed by 128 `4` characters in RC1). A failed receipt or an unexpected recipient needs investigation before you rely on that validator deposit. The Beacon chain's validator status is the final check that the deposit was processed and activated.
+Replace `0x...` with the full hash from the log (`0x` plus 128 hexadecimal characters). A `null` result means the transaction has no receipt yet; check again after the node advances. Require `status: "0x1"` and compare `to` with `DEPOSIT_CONTRACT_ADDRESS` in the pinned RC1 `config.yaml` (`Q` followed by 64 `42` pairs). A failed receipt or an unexpected recipient needs investigation before you rely on that validator deposit. The Beacon chain's validator status is the final check that the deposit was processed and activated.
 
 ### Options
 
