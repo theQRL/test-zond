@@ -14,13 +14,13 @@ description: "API reference for the QRL Beacon Node"
 ::: info Connecting to your node
 Enter your node's URL in the `server_url` field under **Server variables** below, then use "Try it out". The default is `http://localhost:3500`.
 
-Your node must be started with CORS enabled for browser requests to work:
+For read-only queries, you can also enter `https://rc1-rpc.qrl.dev:3500`. For local browser requests, allow the origin of this documentation site in your node's `--grpc-gateway-corsdomain` setting. For example, a local development node can use:
 
 ```bash
 --grpc-gateway-corsdomain "*"
 ```
 
-Add this flag to your beacon-chain startup command. Only use `"*"` on private or local networks. On public-facing nodes, restrict to specific origins to prevent unauthorized access to your API endpoint.
+Use `"*"` only on a local or otherwise protected node. CORS controls browser access, not authentication. Keep the API bound to localhost or protect it with network access controls. Do not send validator duties or other sensitive requests to a public endpoint.
 :::
 
 <script setup>

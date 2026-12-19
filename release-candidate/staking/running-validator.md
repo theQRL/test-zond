@@ -134,11 +134,13 @@ Query your beacon node's REST API (port `3500` by default) with your validator's
 ::: code-group
 
 ```bash [Linux / Mac]
-curl http://localhost:3500/qrl/v1/beacon/states/head/validators/<pubkey or index>
+VALIDATOR_ID='0x...' # Your full validator pubkey, or use its numeric index
+curl "http://localhost:3500/qrl/v1/beacon/states/head/validators/$VALIDATOR_ID"
 ```
 
 ```cmd [Windows]
-curl http://localhost:3500/qrl/v1/beacon/states/head/validators/<pubkey or index>
+set VALIDATOR_ID=0x...
+curl.exe "http://localhost:3500/qrl/v1/beacon/states/head/validators/%VALIDATOR_ID%"
 ```
 
 :::

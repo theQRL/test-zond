@@ -13,12 +13,12 @@ All commands on this page are run in Command Prompt from your QRL 2.0 directory 
 
 ## Download the network files
 
-Download the RC1 `genesis.json`, `genesis.ssz` and `config.yaml` files from the [go-qrl-metadata repository](https://github.com/theQRL/go-qrl-metadata/tree/main/testnet/rc1):
+Download the RC1 `genesis.json`, `genesis.ssz` and `config.yaml` files from the [go-qrl-metadata repository](https://github.com/theQRL/go-qrl-metadata/tree/91e7f6f7f9b985f633415db445179bf5377e2172/testnet/rc1):
 
 ```cmd
-curl.exe -fLO https://raw.githubusercontent.com/theQRL/go-qrl-metadata/refs/heads/main/testnet/rc1/genesis.json
-curl.exe -fLO https://raw.githubusercontent.com/theQRL/go-qrl-metadata/refs/heads/main/testnet/rc1/genesis.ssz
-curl.exe -fLO https://raw.githubusercontent.com/theQRL/go-qrl-metadata/refs/heads/main/testnet/rc1/config.yaml
+powershell.exe -NoProfile -Command Invoke-WebRequest -ErrorAction Stop -Uri https://raw.githubusercontent.com/theQRL/go-qrl-metadata/91e7f6f7f9b985f633415db445179bf5377e2172/testnet/rc1/genesis.json -OutFile genesis.json
+powershell.exe -NoProfile -Command Invoke-WebRequest -ErrorAction Stop -Uri https://raw.githubusercontent.com/theQRL/go-qrl-metadata/91e7f6f7f9b985f633415db445179bf5377e2172/testnet/rc1/genesis.ssz -OutFile genesis.ssz
+powershell.exe -NoProfile -Command Invoke-WebRequest -ErrorAction Stop -Uri https://raw.githubusercontent.com/theQRL/go-qrl-metadata/91e7f6f7f9b985f633415db445179bf5377e2172/testnet/rc1/config.yaml -OutFile config.yaml
 ```
 
 | File | Used by | Contents |
@@ -27,7 +27,25 @@ curl.exe -fLO https://raw.githubusercontent.com/theQRL/go-qrl-metadata/refs/head
 | `genesis.ssz` | `beacon-chain` | Consensus layer genesis state |
 | `config.yaml` | `beacon-chain`, `validator` | Consensus layer network configuration |
 
-Check that all three files are there with `dir genesis.json genesis.ssz config.yaml`. If a download fails, `curl.exe -f` prints an error and saves no file.
+These SHA-256 hashes are for the pinned RC1 files above:
+
+| File | SHA-256 |
+| --- | --- |
+| `genesis.json` | `2f1700ea0449ec7cd20f17e51e313d294ff8444647dd5750f40847bebd77ca6d` |
+| `genesis.ssz` | `31a2ad5063d746cfa17c2adf8f1b704553c434a66ff6b6357ccdf8cdcd5ae4b0` |
+| `config.yaml` | `e45af503ce34f38fd8d0dbe305a3dba98012b50777c5ac13df8ee8fe1f683194` |
+
+In Command Prompt, check the hashes before initializing the node:
+
+```cmd
+certutil -hashfile genesis.json SHA256
+certutil -hashfile genesis.ssz SHA256
+certutil -hashfile config.yaml SHA256
+```
+
+Compare each output with the table above. Do not continue if any value differs.
+
+Check that all three files are there with `dir genesis.json genesis.ssz config.yaml`. A failed download prints an error; do not continue unless every file matches its checksum.
 
 ## Find your public IP address
 

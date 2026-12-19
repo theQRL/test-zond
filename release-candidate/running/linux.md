@@ -17,20 +17,20 @@ cd ~/qrl-rc1/
 
 ## Download the network files
 
-Download the RC1 `genesis.json`, `genesis.ssz` and `config.yaml` files from the [go-qrl-metadata repository](https://github.com/theQRL/go-qrl-metadata/tree/main/testnet/rc1):
+Download the RC1 `genesis.json`, `genesis.ssz` and `config.yaml` files from the [go-qrl-metadata repository](https://github.com/theQRL/go-qrl-metadata/tree/91e7f6f7f9b985f633415db445179bf5377e2172/testnet/rc1):
 
 ::: code-group
 
 ```bash [curl]
-curl -fLO https://raw.githubusercontent.com/theQRL/go-qrl-metadata/refs/heads/main/testnet/rc1/genesis.json
-curl -fLO https://raw.githubusercontent.com/theQRL/go-qrl-metadata/refs/heads/main/testnet/rc1/genesis.ssz
-curl -fLO https://raw.githubusercontent.com/theQRL/go-qrl-metadata/refs/heads/main/testnet/rc1/config.yaml
+curl -fLO https://raw.githubusercontent.com/theQRL/go-qrl-metadata/91e7f6f7f9b985f633415db445179bf5377e2172/testnet/rc1/genesis.json
+curl -fLO https://raw.githubusercontent.com/theQRL/go-qrl-metadata/91e7f6f7f9b985f633415db445179bf5377e2172/testnet/rc1/genesis.ssz
+curl -fLO https://raw.githubusercontent.com/theQRL/go-qrl-metadata/91e7f6f7f9b985f633415db445179bf5377e2172/testnet/rc1/config.yaml
 ```
 
 ```bash [wget]
-wget https://raw.githubusercontent.com/theQRL/go-qrl-metadata/refs/heads/main/testnet/rc1/genesis.json
-wget https://raw.githubusercontent.com/theQRL/go-qrl-metadata/refs/heads/main/testnet/rc1/genesis.ssz
-wget https://raw.githubusercontent.com/theQRL/go-qrl-metadata/refs/heads/main/testnet/rc1/config.yaml
+wget https://raw.githubusercontent.com/theQRL/go-qrl-metadata/91e7f6f7f9b985f633415db445179bf5377e2172/testnet/rc1/genesis.json
+wget https://raw.githubusercontent.com/theQRL/go-qrl-metadata/91e7f6f7f9b985f633415db445179bf5377e2172/testnet/rc1/genesis.ssz
+wget https://raw.githubusercontent.com/theQRL/go-qrl-metadata/91e7f6f7f9b985f633415db445179bf5377e2172/testnet/rc1/config.yaml
 ```
 
 :::
@@ -40,6 +40,26 @@ wget https://raw.githubusercontent.com/theQRL/go-qrl-metadata/refs/heads/main/te
 | `genesis.json` | `gqrl` | Execution layer genesis block |
 | `genesis.ssz` | `beacon-chain` | Consensus layer genesis state |
 | `config.yaml` | `beacon-chain`, `validator` | Consensus layer network configuration |
+
+These SHA-256 hashes are for the pinned RC1 files above:
+
+| File | SHA-256 |
+| --- | --- |
+| `genesis.json` | `2f1700ea0449ec7cd20f17e51e313d294ff8444647dd5750f40847bebd77ca6d` |
+| `genesis.ssz` | `31a2ad5063d746cfa17c2adf8f1b704553c434a66ff6b6357ccdf8cdcd5ae4b0` |
+| `config.yaml` | `e45af503ce34f38fd8d0dbe305a3dba98012b50777c5ac13df8ee8fe1f683194` |
+
+Verify all three downloads before initializing the node:
+
+```bash
+sha256sum -c <<'SHA256'
+2f1700ea0449ec7cd20f17e51e313d294ff8444647dd5750f40847bebd77ca6d  genesis.json
+31a2ad5063d746cfa17c2adf8f1b704553c434a66ff6b6357ccdf8cdcd5ae4b0  genesis.ssz
+e45af503ce34f38fd8d0dbe305a3dba98012b50777c5ac13df8ee8fe1f683194  config.yaml
+SHA256
+```
+
+Continue only if every file reports `OK`.
 
 ## Find your public IP address
 

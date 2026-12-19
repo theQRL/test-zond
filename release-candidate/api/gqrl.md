@@ -14,13 +14,13 @@ description: "API reference for the gqrl execution layer JSON-RPC"
 ::: info Choosing a node
 "Try it out" sends requests to the URL in the `server_url` field under **Server variables** below. The default is your own node, `http://localhost:8545`. All methods are JSON-RPC 2.0 POST requests to the same endpoint.
 
-Your node must be started with CORS enabled for browser requests to work:
+For read-only queries, you can also enter `https://rc1-rpc.qrl.dev:8545`. For local browser requests, allow the origin of this documentation site in your node's `--http.corsdomain` setting. For example, a local development node can use:
 
 ```bash
 --http.corsdomain "*"
 ```
 
-Add this flag to your gqrl startup command. Only use `"*"` on private or local networks. On public-facing nodes, restrict to specific origins to prevent unauthorized access to your RPC endpoint.
+Use `"*"` only on a local or otherwise protected node. CORS controls which browser origins can read responses; it does not authenticate RPC clients. Keep RPC bound to localhost or protect it with network access controls. WebSocket subscriptions (`qrl_newHeads`, `qrl_logs`, `qrl_newPendingTransactions`) use a WebSocket connection and are not available through this HTTP reference.
 :::
 
 <script setup>

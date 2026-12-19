@@ -74,7 +74,6 @@ export default defineConfig({
               { text: "gqrl API", link: "/release-candidate/api/gqrl" }
             ]
           },
-          { text: "Exchange Integration", link: "/release-candidate/exchange-integration" }
         ],
       },
       {
@@ -136,7 +135,6 @@ export default defineConfig({
               { text: "gqrl API", link: "/release-candidate/api/gqrl" }
             ]
           },
-          { text: "Exchange Integration", link: "/release-candidate/exchange-integration" },
           {
             text: "Reporting",
             items: [
