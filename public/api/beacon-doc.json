@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "QRL Beacon Node API",
-    "description": "REST API for the QRL Beacon Node. Enables querying and participating in the QRL beacon chain.\nSet your node's URL in the server_url field under Server variables, then use \"Try it out\" to send requests.\nAll JSON responses return data under a `data` key. Some endpoints support SSZ format via the `Accept: application/octet-stream` header.\n",
+    "description": "REST API for the QRL Beacon Node. Enables querying and participating in the QRL beacon chain.\nThe public RC1 endpoint for read-only queries is https://rc1-rpc.qrl.dev:3500. Set your node's URL in the server_url field under Server variables, then use \"Try it out\" to send requests.\nAll JSON responses return data under a `data` key. Some endpoints support SSZ format via the `Accept: application/octet-stream` header.\n",
     "version": "v1.0.0"
   },
   "servers": [
@@ -81,21 +81,21 @@
                       ],
                       "properties": {
                         "genesis_time": {
-                          "example": "1590832934",
-                          "description": "The genesis_time configured for the beacon node, which is the unix time in seconds at which the Eth2.0 chain began.",
+                          "example": "1797014092",
+                          "description": "Unix time in seconds at which this beacon chain began.",
                           "type": "string"
                         },
                         "genesis_validators_root": {
                           "type": "string",
                           "format": "hex",
-                          "example": "0xcf8e0d4e9587369b2301d0790347320302cc0943d5a1884560367e8208d920f2",
+                          "example": "0x07a220e42c7dafb7034472c7d389515d12aa8e435334ff00f639d3fe1c4701f8",
                           "pattern": "^0x[a-fA-F0-9]{64}$"
                         },
                         "genesis_fork_version": {
                           "type": "string",
                           "format": "hex",
                           "description": "a fork version number",
-                          "example": "0x00000000",
+                          "example": "0x10000038",
                           "pattern": "^0x[a-fA-F0-9]{8}$"
                         }
                       }
@@ -41308,7 +41308,7 @@
                       "properties": {
                         "peer_id": {
                           "type": "string",
-                          "description": "Cryptographic hash of a peer\u2019s public key. [Read more](https://docs.libp2p.io/concepts/peer-id/)",
+                          "description": "Cryptographic hash of a peer’s public key. [Read more](https://docs.libp2p.io/concepts/peer-id/)",
                           "example": "16Uiu2HAmSfvjkBgW5XSZQksx1MvGZP359UL6PHyqNi413Lno5StE"
                         },
                         "qnr": {
@@ -41483,7 +41483,7 @@
                         "properties": {
                           "peer_id": {
                             "type": "string",
-                            "description": "Cryptographic hash of a peer\u2019s public key. [Read more](https://docs.libp2p.io/concepts/peer-id/)",
+                            "description": "Cryptographic hash of a peer’s public key. [Read more](https://docs.libp2p.io/concepts/peer-id/)",
                             "example": "16Uiu2HAmQJz7nKvDt2yp9XVXTAfPk8Deb3W4FikqTshTk5Xtv7Pc"
                           },
                           "qnr": {
@@ -41594,7 +41594,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "description": "Cryptographic hash of a peer\u2019s public key. [Read more](https://docs.libp2p.io/concepts/peer-id/)",
+              "description": "Cryptographic hash of a peer’s public key. [Read more](https://docs.libp2p.io/concepts/peer-id/)",
               "example": "16Uiu2HAmQJz7nKvDt2yp9XVXTAfPk8Deb3W4FikqTshTk5Xtv7Pc"
             }
           }
@@ -41623,7 +41623,7 @@
                       "properties": {
                         "peer_id": {
                           "type": "string",
-                          "description": "Cryptographic hash of a peer\u2019s public key. [Read more](https://docs.libp2p.io/concepts/peer-id/)",
+                          "description": "Cryptographic hash of a peer’s public key. [Read more](https://docs.libp2p.io/concepts/peer-id/)",
                           "example": "16Uiu2HAmQJz7nKvDt2yp9XVXTAfPk8Deb3W4FikqTshTk5Xtv7Pc"
                         },
                         "qnr": {
@@ -41978,25 +41978,28 @@
                       "properties": {
                         "head_slot": {
                           "type": "string",
-                          "example": "1",
-                          "description": "Head slot node is trying to reach"
+                          "example": "11509",
+                          "description": "Current head slot processed by the node."
                         },
                         "sync_distance": {
                           "type": "string",
-                          "example": "1",
+                          "example": "0",
                           "description": "How many slots node needs to process to reach head. 0 if synced."
                         },
                         "is_syncing": {
                           "type": "boolean",
-                          "description": "Set to true if the node is syncing, false if the node is synced."
+                          "description": "Set to true if the node is syncing, false if the node is synced.",
+                          "example": false
                         },
                         "is_optimistic": {
                           "type": "boolean",
-                          "description": "Set to true if the node is optimistically tracking head."
+                          "description": "Set to true if the node is optimistically tracking head.",
+                          "example": false
                         },
                         "el_offline": {
                           "type": "boolean",
-                          "description": "Set to true if the execution client is offline."
+                          "description": "Set to true if the execution client is offline.",
+                          "example": false
                         }
                       }
                     }
@@ -56208,7 +56211,7 @@
         "properties": {
           "peer_id": {
             "type": "string",
-            "description": "Cryptographic hash of a peer\u2019s public key. [Read more](https://docs.libp2p.io/concepts/peer-id/)",
+            "description": "Cryptographic hash of a peer’s public key. [Read more](https://docs.libp2p.io/concepts/peer-id/)",
             "example": "16Uiu2HAkxbU3YdiPuqoUVjpQ8LGDGX8QzymJM5egR3A1grE2oEph"
           },
           "qnr": {
@@ -56280,7 +56283,7 @@
         "properties": {
           "peer_id": {
             "type": "string",
-            "description": "Cryptographic hash of a peer\u2019s public key. [Read more](https://docs.libp2p.io/concepts/peer-id/)",
+            "description": "Cryptographic hash of a peer’s public key. [Read more](https://docs.libp2p.io/concepts/peer-id/)",
             "example": "16Uiu2HAkxbU3YdiPuqoUVjpQ8LGDGX8QzymJM5egR3A1grE2oEph"
           },
           "qnr": {
@@ -56320,7 +56323,7 @@
       },
       "PeerId": {
         "type": "string",
-        "description": "Cryptographic hash of a peer\u2019s public key. [Read more](https://docs.libp2p.io/concepts/peer-id/)",
+        "description": "Cryptographic hash of a peer’s public key. [Read more](https://docs.libp2p.io/concepts/peer-id/)",
         "example": "16Uiu2HAkxbU3YdiPuqoUVjpQ8LGDGX8QzymJM5egR3A1grE2oEph"
       },
       "PeerConnectionState": {

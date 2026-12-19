@@ -16,7 +16,13 @@ The `deposit submit` command reads the `deposit_data-*.json` file from your vali
 - Your `gqrl` node is running with HTTP-RPC enabled (`--http`) and is fully synced. See [Checking Status](/release-candidate/usage/checking-status).
 - You have generated keys and a deposit data file. See [Validator Keys](/release-candidate/staking/validator-keys).
 - The funding account holds **40,000 QRL per validator** plus enough for transaction fees (see [Test QRL for stakers](/release-candidate/usage/getting-zond#test-qrl-for-stakers)).
-- Your `gqrl` node and `deposit` tool come from the same version. A `deposit` tool built from `main` (0.4.0-rc.1, 64-byte hashes) can't send deposits through `gqrl` 0.3.x, which includes the published Docker images used by the [private network](/release-candidate/install/private-network). Each deposit then fails with `hex string has length 64, want 128 for common.Hash512`. See [RC1 Quick Resources](/release-candidate/get-started#rc1-quick-resources) for when updated images are available.
+- Your `gqrl` node and `deposit` tool use the RC1 transaction format. **Do not use the currently published `qrledger/go-qrl:stable` Docker image for this flow:** it runs `gqrl` 0.3.x and rejects the 64-byte transaction hashes produced by the RC1 deposit tool. Use the source-built RC1 node from the [Install](/release-candidate/install) guide. Check its version before proceeding:
+
+  ```bash
+  ./gqrl version
+  ```
+
+  On Windows use `gqrl.exe version`. The output should identify `0.4.0-rc.1` or a later compatible RC1 build. If it reports `0.3.x`, stop; deposits fail with `hex string has length 64, want 128 for common.Hash512`.
 
 ::: danger Deposits cannot be reversed
 Deposited QRL is locked until the validator exits. Double-check the withdrawal address in your deposit data before sending, and run `submit` **only once** per deposit data file. Running it again sends the deposits again.
@@ -77,17 +83,34 @@ deposit.exe submit ^
 
 :::
 
-The tool shows the total amount, the deposit contract address and the number of validators, and asks you to confirm with `Y`. It then sends each deposit, waiting a few seconds between transactions, and finishes with:
-
-```
-Successfully sent all validator deposits!
-```
+The tool shows the total amount, deposit contract address, and number of validators, then asks you to confirm with `Y`. It sends each deposit separately, waiting a few seconds between transactions. **Its final success message does not mean that every deposit was sent.**
 
 Deposits with an amount outside the allowed range (2,000 to 40,000 QRL) are skipped with an error instead of being sent.
 
-::: warning Check that each deposit was sent
-The tool prints `Successfully sent all validator deposits!` and exits normally **even if some or all deposits failed**. Each deposit that was sent logs `Deposit sent for validator` with its transaction hash; each one that failed logs `Unable to send transaction to contract: deposit data index: N` with the reason. Make sure there is one `Deposit sent` line per validator, and check that the funding account's balance went down by 40,000 QRL per validator, before relying on the deposits. Don't run `submit` again for deposits that did go through.
+::: danger Verify each deposit separately
+The tool can print `Successfully sent all validator deposits!` and exit normally **even if some or all deposits failed**. For each validator, look for a `Deposit sent for validator` log line with a transaction hash. An `Unable to send transaction to contract: deposit data index: N` line means the tool did not receive a successful response; the transaction may still have been accepted. Before retrying, check the funding account's transactions on an explorer or through your node. Retrying an accepted deposit can lock a second 40,000 QRL.
 :::
+
+For each printed transaction hash, fetch its receipt from your local node:
+
+::: code-group
+
+```bash [Linux / Mac]
+TX_HASH='0x...'
+curl -sS http://127.0.0.1:8545 \
+  -H 'Content-Type: application/json' \
+  --data "{\"jsonrpc\":\"2.0\",\"method\":\"qrl_getTransactionReceipt\",\"params\":[\"$TX_HASH\"],\"id\":1}"
+```
+
+```powershell [Windows PowerShell]
+$txHash = '0x...'
+$body = @{ jsonrpc = '2.0'; method = 'qrl_getTransactionReceipt'; params = @($txHash); id = 1 } | ConvertTo-Json -Compress
+Invoke-RestMethod -Uri 'http://127.0.0.1:8545' -Method Post -ContentType 'application/json' -Body $body
+```
+
+:::
+
+Replace `0x...` with the full hash from the log (`0x` plus 128 hexadecimal characters). A `null` result means the transaction has no receipt yet; check again after the node advances. Require `status: "0x1"` and compare `to` with `DEPOSIT_CONTRACT_ADDRESS` in the pinned RC1 `config.yaml` (`Q` followed by 64 `42` pairs). A failed receipt or an unexpected recipient needs investigation before you rely on that validator deposit. The Beacon chain's validator status is the final check that the deposit was processed and activated.
 
 ### Options
 
