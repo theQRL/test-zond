@@ -27,54 +27,52 @@ export default defineConfig({
     //logo: '/zond.png',
     // https://vitepress.dev/reference/default-theme-config
     nav: [
+      { text: "Getting Started", link: "/release-candidate/get-started" },
       {
-        text: "QRL 2.0 RC1",
-        activeMatch: '/release-candidate/',
+        text: "Install",
         items: [
-          { text: "Getting Started", link: "/release-candidate/get-started"},
-          { text: "Install", items: [
-            { text: "Linux", link: "/release-candidate/install/linux" },
-            { text: "Mac", link: "/release-candidate/install/mac" },
-            { text: "Windows", link: "/release-candidate/install/windows" },
-            { text: "Private Network", link: "/release-candidate/install/private-network" },
-            ], 
-          },
-          { text: "Running", items: [
-            { text: "Linux", link: "/release-candidate/running/linux" },
-            { text: "Mac", link: "/release-candidate/running/mac" },
-            { text: "Windows", link: "/release-candidate/running/windows" }
-          ],
-          },
-          {
-            text: "Staking",
-            items: [
-              { text: "Overview", link: "/release-candidate/staking/overview" },
-              { text: "Validator Keys", link: "/release-candidate/staking/validator-keys" },
-              { text: "Making the Deposit", link: "/release-candidate/staking/deposit" },
-              { text: "Running a Validator", link: "/release-candidate/staking/running-validator" },
-              { text: "Exits & Withdrawals", link: "/release-candidate/staking/exits-withdrawals" }
-            ]
-          },
-          { 
-            text: "Usage", 
-            items: [
-              { text: "Checking Status", link: "/release-candidate/usage/checking-status" },
-              { text: "Web3 Wallet Extension", link: "/release-candidate/usage/web3-wallet" },
-              { text: "Getting Test QRL", link: "/release-candidate/usage/getting-zond" },
-              { text: "Gas and Fees", link: "/release-candidate/usage/gas-and-fees" },
-              { text: "Smart Contract Example", link: "/release-candidate/usage/contract-example" },
-              { text: "dApp Example", link: "/release-candidate/usage/dapp-example" },
-              { text: "Kurtosis", link: "/release-candidate/usage/kurtosis" }
-            ]
-           },
-          {
-            text: "API",
-            items: [
-              { text: "Beacon Node API", link: "/release-candidate/api/beacon" },
-              { text: "gqrl API", link: "/release-candidate/api/gqrl" }
-            ]
-          },
-        ],
+          { text: "Linux", link: "/release-candidate/install/linux" },
+          { text: "Mac", link: "/release-candidate/install/mac" },
+          { text: "Windows", link: "/release-candidate/install/windows" },
+          { text: "Private Network", link: "/release-candidate/install/private-network" },
+        ]
+      },
+      {
+        text: "Running",
+        items: [
+          { text: "Linux", link: "/release-candidate/running/linux" },
+          { text: "Mac", link: "/release-candidate/running/mac" },
+          { text: "Windows", link: "/release-candidate/running/windows" }
+        ]
+      },
+      {
+        text: "Staking",
+        items: [
+          { text: "Overview", link: "/release-candidate/staking/overview" },
+          { text: "Validator Keys", link: "/release-candidate/staking/validator-keys" },
+          { text: "Making the Deposit", link: "/release-candidate/staking/deposit" },
+          { text: "Running a Validator", link: "/release-candidate/staking/running-validator" },
+          { text: "Exits & Withdrawals", link: "/release-candidate/staking/exits-withdrawals" }
+        ]
+      },
+      {
+        text: "Usage",
+        items: [
+          { text: "Checking Status", link: "/release-candidate/usage/checking-status" },
+          { text: "Web3 Wallet Extension", link: "/release-candidate/usage/web3-wallet" },
+          { text: "Getting Test QRL", link: "/release-candidate/usage/getting-zond" },
+          { text: "Gas and Fees", link: "/release-candidate/usage/gas-and-fees" },
+          { text: "Smart Contract Example", link: "/release-candidate/usage/contract-example" },
+          { text: "dApp Example", link: "/release-candidate/usage/dapp-example" },
+          { text: "Kurtosis", link: "/release-candidate/usage/kurtosis" }
+        ]
+      },
+      {
+        text: "API",
+        items: [
+          { text: "Beacon Node API", link: "/release-candidate/api/beacon" },
+          { text: "gqrl API", link: "/release-candidate/api/gqrl" }
+        ]
       },
       {
         text: "Reporting",
