@@ -27,6 +27,7 @@ outline: deep
 - [hyperion](https://github.com/theQRL/hyperion): Hyperion smart contract language and compiler
 - [hypc-js](https://github.com/theQRL/hypc-js): JavaScript bindings for the Hyperion compiler (`@theqrl/hypc`)
 - [hypc-bin](https://github.com/theQRL/hypc-bin): verified Hyperion compiler builds that `@theqrl/hypc` downloads
+- [korythos](https://github.com/theQRL/korythos): smart contract development tool, similar to Hardhat (`@theqrl/korythos`, see the [Korythos](/release-candidate/usage/korythos) page)
 - [qrvmone](https://github.com/theQRL/qrvmone): Quantum Resistant Virtual Machine (QRVM) implementation
 - [qrvmc](https://github.com/theQRL/qrvmc): QRVMC, the interface between QRVM implementations and QRL clients
 - [qrl-contracts](https://github.com/theQRL/qrl-contracts): Hyperion contract library (token standards and utilities, ported from OpenZeppelin)
