@@ -13,6 +13,9 @@ features:
   - title: Contract Example
     details: Example to run a basic smart contract which creates a token
     link: /release-candidate/usage/contract-example
+  - title: Korythos
+    details: Compile and test smart contracts with a development tool similar to Hardhat
+    link: /release-candidate/usage/korythos
   - title: dApp Example
     details: Example of web application that interacts with the web3-wallet
     link: /release-candidate/usage/dapp-example
