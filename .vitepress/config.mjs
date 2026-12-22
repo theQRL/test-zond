@@ -63,6 +63,7 @@ export default defineConfig({
           { text: "Getting Test QRL", link: "/release-candidate/usage/getting-zond" },
           { text: "Gas and Fees", link: "/release-candidate/usage/gas-and-fees" },
           { text: "Smart Contract Example", link: "/release-candidate/usage/contract-example" },
+          { text: "Korythos", link: "/release-candidate/usage/korythos" },
           { text: "dApp Example", link: "/release-candidate/usage/dapp-example" },
           { text: "Kurtosis", link: "/release-candidate/usage/kurtosis" }
         ]
@@ -74,6 +75,7 @@ export default defineConfig({
           { text: "gqrl API", link: "/release-candidate/api/gqrl" }
         ]
       },
+      { text: "Exchange Integration", link: "/release-candidate/exchange-integration" },
       {
         text: "Reporting",
         items: [
@@ -122,6 +124,7 @@ export default defineConfig({
               { text: "Getting Test QRL", link: "/release-candidate/usage/getting-zond" },
               { text: "Gas and Fees", link: "/release-candidate/usage/gas-and-fees" },
               { text: "Smart Contract Example", link: "/release-candidate/usage/contract-example" },
+              { text: "Korythos", link: "/release-candidate/usage/korythos" },
               { text: "dApp Example", link: "/release-candidate/usage/dapp-example" },
               { text: "Kurtosis", link: "/release-candidate/usage/kurtosis" }
             ]
@@ -133,6 +136,7 @@ export default defineConfig({
               { text: "gqrl API", link: "/release-candidate/api/gqrl" }
             ]
           },
+          { text: "Exchange Integration", link: "/release-candidate/exchange-integration" },
           {
             text: "Reporting",
             items: [

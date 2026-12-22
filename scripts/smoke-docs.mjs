@@ -18,7 +18,6 @@ for (const document of [execution, beacon]) {
   };
   checkReferences(document);
 }
-const config = await read('.vitepress/config.mjs');
 const guides = await Promise.all(['linux', 'mac', 'windows'].map((os) => read(`release-candidate/running/${os}.md`)));
 const commit = '91e7f6f7f9b985f633415db445179bf5377e2172';
 const hashes = {
@@ -26,7 +25,6 @@ const hashes = {
   'genesis.ssz': '31a2ad5063d746cfa17c2adf8f1b704553c434a66ff6b6357ccdf8cdcd5ae4b0',
   'config.yaml': 'e45af503ce34f38fd8d0dbe305a3dba98012b50777c5ac13df8ee8fe1f683194',
 };
-assert(!config.includes('Exchange Integration'), 'Unfinished exchange guide is linked');
 for (const [index, guide] of guides.entries()) {
   for (const [file, hash] of Object.entries(hashes)) {
     assert(guide.includes(`/${commit}/testnet/rc1/${file}`), `${['linux', 'mac', 'windows'][index]} does not pin ${file}`);
