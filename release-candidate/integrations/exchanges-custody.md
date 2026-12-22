@@ -1,7 +1,7 @@
 ---
 layout: doc
 outline: deep
-title: "Exchange Integration"
+title: "Exchanges & Custody"
 description: "How to add QRL 2.0 RC1 to an exchange or custody platform: nodes, addresses, deposits, withdrawals and tokens, and what differs from an Ethereum integration"
 ---
 

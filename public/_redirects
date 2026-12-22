@@ -4,3 +4,6 @@
 # /testnet/ was renamed to /release-candidate/ (QRL 2.0 RC1)
 /testnet /release-candidate 301
 /testnet/* /release-candidate/:splat 301
+
+# Exchange integration moved under /release-candidate/integrations/
+/release-candidate/exchange-integration /release-candidate/integrations/exchanges-custody 301

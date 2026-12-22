@@ -75,7 +75,12 @@ export default defineConfig({
           { text: "gqrl API", link: "/release-candidate/api/gqrl" }
         ]
       },
-      { text: "Exchange Integration", link: "/release-candidate/exchange-integration" },
+      {
+        text: "Integrations",
+        items: [
+          { text: "Exchanges & Custody", link: "/release-candidate/integrations/exchanges-custody" }
+        ]
+      },
       {
         text: "Reporting",
         items: [
@@ -136,7 +141,12 @@ export default defineConfig({
               { text: "gqrl API", link: "/release-candidate/api/gqrl" }
             ]
           },
-          { text: "Exchange Integration", link: "/release-candidate/exchange-integration" },
+          {
+            text: "Integrations",
+            items: [
+              { text: "Exchanges & Custody", link: "/release-candidate/integrations/exchanges-custody" }
+            ]
+          },
           {
             text: "Reporting",
             items: [
