@@ -47,6 +47,8 @@ contract HelloWorld {
 
 The compiler is available as JavaScript bindings via [`@theqrl/hypc`](https://github.com/theQRL/hypc-js) (`npm install @theqrl/hypc`, Node.js 22.12+), and contracts can be deployed and called with the QRL [`web3.js`](https://github.com/theQRL/web3.js) library (`@theqrl/web3`, not yet audited).
 
+For a project setup that compiles contracts and runs tests on a built-in development chain or against your node, see [Korythos](/release-candidate/usage/korythos).
+
 ::: warning Matching versions
 `@theqrl/web3` 6.x (the current `latest` on npm) expects the 64-byte block and transaction hashes of `gqrl` 0.4.0-rc.1, built from `main`. It can't be used with a [private network](/release-candidate/install/private-network) started from the published Docker images, which run `gqrl` 0.3.3 (see [RC1 Quick Resources](/release-candidate/get-started#rc1-quick-resources)): calls fail with `expected a valid result.parentHash (bytes64)`. Older `@theqrl/web3` releases use the legacy `web3.zond` API and don't accept ML-DSA-87 seeds. Compiling with `@theqrl/hypc` works either way.
 
